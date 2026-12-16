@@ -187,7 +187,7 @@ ul.tight{padding-left:20px;margin:6px 0}
         <button class="btn gold" id="btnCopy" type="button">Copiar mensagem</button>
         <a class="btn sec" id="btnWa" target="_blank" rel="noopener" href="#">WhatsApp</a>
       </div>
-      <button type="button" class="btn ghost" style="color:#fff" data-go="mensagens">Ver as outras 19 mensagens</button>
+      <button type="button" class="btn ghost" style="color:#fff" data-go="mensagens">Ver as outras 49 mensagens</button>
     </div>
     <p class="muted">Quando a vaga for preenchida, apague o Story para não criar confusão.</p>
   </div>
@@ -196,7 +196,7 @@ ul.tight{padding-left:20px;margin:6px 0}
 
 <!-- MENSAGENS -->
 <section class="view" id="v-mensagens" aria-label="Mensagens">
-  <h2>20 mensagens prontas</h2>
+  <h2>50 mensagens prontas + 6 de bônus (datas 2027)</h2>
   <p class="muted">Toque numa mensagem, ajuste o texto e copie. Os campos [entre colchetes] são para você completar.</p>
   <label class="l" for="mName">Nome da cliente (opcional)</label>
   <input type="text" id="mName" maxlength="30" placeholder="Ex.: Bia" autocomplete="off">
@@ -404,7 +404,7 @@ ul.tight{padding-left:20px;margin:6px 0}
 <script>
 (function(){
 "use strict";
-var VERSION="2.0.0",KEY="nailflow.completo.v1";
+var VERSION="2.1.0",KEY="nailflow.completo.v1";
 var $=function(s,r){return (r||document).querySelector(s)};
 var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 
@@ -546,28 +546,64 @@ $("#btnManual").addEventListener("click",openManual);
 $("#imgClose").addEventListener("click",function(){$("#mImg").classList.remove("on")});
 
 /* ---------- mensagens ---------- */
-var CATS=["Vaga aberta","Lista de espera","Cancelamento","Sinal","Atraso e falta","Depois do atendimento"];
+var CATS=["Vaga aberta","Lista de espera","Cancelamento","Sinal","Atraso e falta","Depois do atendimento","Primeiro contato","Retorno e avisos","Datas 2027 (bônus)"];
 var MSGS=[
 {c:0,n:"Aviso de vaga (lista de espera)",t:"Oi, {nome}! Abriu um horário {dia} às {hora} para {servico}{preco}. Você tinha pedido para ser avisada se surgisse vaga. Ainda tem interesse? Se sim, me responde aqui que eu reservo para você."},
 {c:0,n:"Aviso curto de vaga",t:"Oi, {nome}! Abriu um horário {dia} às {hora}. Quer que eu reserve para você?"},
 {c:0,n:"Para quem sumiu um tempo",t:"Oi, {nome}, tudo bem? Faz um tempinho que não te vejo por aqui. Abriu um horário {dia} às {hora} e lembrei de você. Quer aproveitar?"},
 {c:0,n:"Dois horários para escolher",t:"Oi, {nome}! Tenho dois horários livres: {dia} às {hora} ou [outro dia e horário]. Qual fica melhor para você?"},
 {c:0,n:"Resposta a quem viu o Story",t:"Oi, {nome}! Vi que você respondeu ao meu Story. O horário de {dia} às {hora} ainda está livre. Quer que eu reserve?"},
+{c:0,n:"Última vaga da semana",t:"Oi, {nome}! Sobrou um último horário nesta semana: {dia} às {hora}. Se quiser, é seu. Me responde aqui e eu reservo."},
+{c:0,n:"Vaga fora do seu horário de costume",t:"Oi, {nome}! Surgiu um horário diferente do que você costuma vir: {dia} às {hora}. Se funcionar para você, me avisa que eu reservo. Se não, sem problema!"},
 {c:1,n:"Convite para a lista de espera",t:"Oi, {nome}! Estou montando uma lista de espera para quando abrirem horários de última hora. Quer entrar? Quando surgir uma vaga, eu te aviso por aqui. Se não quiser receber esses avisos, é só me falar."},
 {c:1,n:"Ver se ela continua na lista",t:"Oi, {nome}! Você continua querendo ser avisada quando abrir horário? Se preferir sair da lista, sem problema nenhum."},
 {c:1,n:"Descobrir turno e dias",t:"Para eu te avisar na hora certa: você prefere manhã, tarde ou noite? E quais dias costumam funcionar para você?"},
+{c:1,n:"Boas-vindas à lista",t:"Pronto, {nome}, você está na minha lista de espera! Quando abrir um horário, te aviso por aqui com dia e hora, e você decide na hora se quer ou não. Para sair da lista, é só me falar."},
+{c:1,n:"A vaga já foi preenchida",t:"Oi, {nome}! Obrigada por responder. Esse horário acabou sendo reservado por outra pessoa. Continuo com você na lista e te aviso quando abrir outro, tá?"},
 {c:2,n:"Confirmar na véspera",t:"Oi, {nome}! Passando para confirmar seu horário {dia} às {hora} ({servico}). Posso confirmar? Se precisar remarcar, me avise com antecedência para eu oferecer o horário a outra pessoa."},
 {c:2,n:"Confirmar no dia",t:"Bom dia, {nome}! Hoje é o seu dia, às {hora}. Te espero {bairro}. Qualquer imprevisto, é só me avisar."},
 {c:2,n:"Ela avisou que vai desmarcar",t:"Tudo bem, {nome}, obrigada por avisar! Quer já escolher outra data? Tenho [dia e horário] e [dia e horário] livres."},
 {c:2,n:"Desmarcou em cima da hora",t:"Entendo, {nome}. Como foi em cima da hora, não consegui encaixar outra pessoa nesse horário. Para os próximos, peço aviso com [24 horas] de antecedência. Quer reagendar?"},
+{c:2,n:"Confirmação 24 horas antes",t:"Oi, {nome}! Seu horário é amanhã, {dia} às {hora} ({servico}). Pode confirmar com um \"ok\"? Se precisar remarcar, me avise até [prazo] para eu tentar encaixar outra cliente."},
+{c:2,n:"Lembrete no dia",t:"Oi, {nome}! Só lembrando que seu horário é hoje às {hora}. Te espero {bairro}. Se for atrasar ou precisar mudar algo, me avisa por aqui."},
+{c:2,n:"Preciso remarcar (imprevisto meu)",t:"Oi, {nome}, tudo bem? Tive um imprevisto e preciso remarcar seu horário de {dia} às {hora}. Sinto muito pelo transtorno. Posso te oferecer [dia e horário] ou [dia e horário]. Qual fica melhor?"},
+{c:2,n:"Reabrir a conversa após cancelar",t:"Sem problema, {nome}! Quando quiser remarcar, é só me chamar. Por enquanto tenho [dia e horário] livre, mas me diz o que fica melhor para você."},
 {c:3,n:"Pedir o sinal",t:"Para reservar seu horário {dia} às {hora}, trabalho com sinal de [valor], que é descontado do total no dia. Posso te passar a chave Pix?"},
 {c:3,n:"Sinal recebido",t:"Recebi o sinal, {nome}, obrigada! Seu horário está reservado: {dia} às {hora}. Qualquer mudança, me avise com [24 horas] de antecedência."},
 {c:3,n:"Regra de remarcação",t:"Combinado assim: remarcação com [24 horas] de antecedência não perde o sinal. Depois disso, o sinal cobre o horário que ficou reservado. Tudo certo para você?"},
+{c:3,n:"Explicar por que peço sinal",t:"Oi, {nome}! O sinal é o que garante o seu horário na agenda, já que reservo esse tempo só para você. Ele é descontado do valor total no dia. Se tiver qualquer dúvida, me pergunta."},
+{c:3,n:"Lembrete de sinal pendente",t:"Oi, {nome}! Ainda não vi o sinal do seu horário de {dia} às {hora}. O horário só fica reservado depois que o sinal chega. Se ainda quiser, me avisa por aqui; se preferir liberar, sem problema."},
+{c:3,n:"Sinal para o novo horário",t:"Combinado, {nome}! Como você avisou dentro do prazo, o seu sinal vale para o novo horário: [dia e hora]. Fica tudo certo para você?"},
 {c:4,n:"Atraso da cliente",t:"Oi, {nome}! Seu horário está reservado aqui. Em quanto tempo você consegue chegar? Se passar de [15 minutos], talvez eu precise ajustar o atendimento."},
 {c:4,n:"Não apareceu",t:"Oi, {nome}, tudo bem? Seu horário era hoje às {hora} e não te vi. Aconteceu alguma coisa? Se quiser, remarco com você."},
+{c:4,n:"Passou a tolerância de atraso",t:"Oi, {nome}! Já passaram [15 minutos] do seu horário. Em quanto tempo você consegue chegar? Se não der hoje, me avisa que eu vejo outro dia para remarcar."},
+{c:4,n:"Eu vou atrasar",t:"Oi, {nome}! Estou com um pequeno atraso no atendimento anterior e devo começar o seu por volta de [horário]. Obrigada pela compreensão! Se preferir ajustar, me avisa."},
+{c:4,n:"Combinado depois de falta sem aviso",t:"Oi, {nome}! Quando há falta sem aviso, o horário fica vazio e não consigo oferecê-lo a outra cliente. Para um próximo horário, vou pedir [sinal ou aviso com 24 horas]. Tudo bem para você?"},
 {c:5,n:"Agradecer e pedir autorização de foto",t:"Foi um prazer te atender, {nome}! Se você gostou do resultado, posso postar uma foto? Só publico com a sua autorização."},
 {c:5,n:"Lembrar da manutenção",t:"Oi, {nome}! Já está chegando a hora da manutenção. Quer que eu veja um horário para {dia}?"},
-{c:5,n:"Pedir indicação",t:"{nome}, se alguma amiga quiser agendar comigo, pode passar meu contato. Vou ficar feliz em atender!"}
+{c:5,n:"Pedir indicação",t:"{nome}, se alguma amiga quiser agendar comigo, pode passar meu contato. Vou ficar feliz em atender!"},
+{c:5,n:"Perguntar como ficou",t:"Oi, {nome}! Passando para saber como estão suas unhas. Ficou tudo bem? Se algo te incomodou, me conta que eu vejo o que posso fazer."},
+{c:5,n:"Pedir avaliação",t:"Oi, {nome}! Foi ótimo te atender. Se puder, deixa uma avaliação sobre o atendimento em [link]. Ajuda muito um negócio pequeno. Obrigada!"},
+{c:5,n:"Reservar o próximo horário",t:"{nome}, quer já deixar o seu próximo horário reservado? Tenho [dia e horário] e [dia e horário]. É só me dizer qual prefere."},
+{c:5,n:"Dúvidas sobre os cuidados",t:"Oi, {nome}! Ficou com alguma dúvida de como cuidar das unhas até a próxima vez? Pode me perguntar por aqui. [Se quiser, escreva aqui as suas orientações de cuidado]."},
+{c:5,n:"Agradecer uma indicação",t:"{nome}, obrigada por indicar a [nome da amiga]! Fico muito grata pela confiança. [Se você costuma agradecer indicações, descreva aqui como]"},
+{c:6,n:"Boas-vindas a quem chamou",t:"Oi, {nome}! Aqui é {studio}. Obrigada pelo contato! Me conta qual serviço você procura e quais dias e turnos ficam melhores para você."},
+{c:6,n:"Responder sobre valores",t:"Oi, {nome}! O valor de {servico} é [valor]. Se me disser o dia que prefere, te passo os horários livres."},
+{c:6,n:"Pedir foto de referência",t:"Para eu entender o que você quer, pode me mandar uma foto de referência? Assim te digo se consigo fazer e quanto tempo leva."},
+{c:6,n:"Como funciona a agenda",t:"Eu trabalho com horário marcado: [dias e horários de atendimento]. Para reservar, peço sinal de [valor]. Quer ver os horários livres desta semana?"},
+{c:6,n:"Primeira vez no estúdio",t:"Que bom que vai ser sua primeira vez aqui, {nome}! Fico {bairro}. Chegue uns [minutos] antes, se puder. Me avisa se tiver alguma alergia ou cuidado que eu deva saber."},
+{c:6,n:"Quem perguntou e não respondeu",t:"Oi, {nome}! Vi que você perguntou sobre {servico}. Ficou alguma dúvida? Se ainda tiver interesse, me diz o melhor dia que eu vejo um horário. Se não for agora, sem problema!"},
+{c:7,n:"Cliente que sumiu há meses",t:"Oi, {nome}, tudo bem? Faz um tempinho desde o seu último horário e lembrei de você. Quer que eu veja um horário para {dia}? Se não for o momento, sem problema."},
+{c:7,n:"Avisar de uma novidade",t:"Oi, {nome}! Estou com [novidade que você realmente tem, ex.: novo serviço] no estúdio. Se quiser saber mais, me chama por aqui. Sem compromisso."},
+{c:7,n:"Aviso de reajuste",t:"Oi, {nome}! Passando para avisar com antecedência: a partir de [data] meus valores serão ajustados e {servico} passa a ser [novo valor]. Horários já marcados: [o que você definir]. Qualquer dúvida, me pergunta."},
+{c:7,n:"Aviso de folga ou férias",t:"Oi, {nome}! Vou estar de folga de [data] a [data]. Se quiser garantir horário antes ou depois, me avisa que eu reservo."},
+{c:7,n:"Mudança de endereço ou horário",t:"Oi, {nome}! Aviso importante: [mudança, ex.: novo endereço ou novo horário de atendimento] a partir de [data]. Qualquer dúvida, me chama por aqui."},
+{c:8,n:"Carnaval (terça, 9/2/2027)",t:"Oi, {nome}! O Carnaval está chegando (terça-feira de Carnaval é dia 9/2). Estou organizando minha agenda dessa semana. Quer garantir seu horário antes ou depois do feriado? Me responde aqui que eu reservo para você."},
+{c:8,n:"Páscoa (domingo, 28/3/2027)",t:"Oi, {nome}! A Páscoa é dia 28/3 e quero deixar suas unhas prontas para a data. Tenho [dia e horário] e [dia e horário] livres antes do feriado. Qual prefere?"},
+{c:8,n:"Dia das Mães (domingo, 9/5/2027)",t:"Oi, {nome}! O Dia das Mães é dia 9/5. Se quiser as unhas feitas para a data, os horários da semana antes costumam encher. Quer que eu reserve o seu? Também posso reservar para a sua mãe, se ela quiser vir."},
+{c:8,n:"Dia dos Namorados (sábado, 12/6/2027)",t:"Oi, {nome}! O Dia dos Namorados é dia 12/6. Já estou montando a agenda da semana. Quer deixar o seu horário marcado? Me diz o dia que fica melhor para você."},
+{c:8,n:"Dia dos Pais (domingo, 8/8/2027)",t:"Oi, {nome}! O Dia dos Pais é dia 8/8. Se você vai a algum almoço ou encontro e quer as unhas feitas, me avise que eu vejo um horário. Tenho [dia e horário] livre."},
+{c:8,n:"Black Friday (sexta, 26/11/2027)",t:"Oi, {nome}! Na semana da Black Friday (dia 26/11) vou ter [condição que você realmente oferece, ex.: pacote ou horário com valor especial]. As vagas são limitadas a [número]. Quer que eu guarde a sua?"}
 ];
 var curCat=0;
 function fillMsg(t,forVaga){
