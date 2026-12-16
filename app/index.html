@@ -195,7 +195,7 @@ ul.tight{padding-left:20px;margin:6px 0}
 
 <!-- MENSAGENS -->
 <section class="view" id="v-mensagens" aria-label="Mensagens">
-  <h2>20 mensagens prontas</h2>
+  <h2>20 mensagens prontas + bônus</h2>
   <p class="muted">Toque numa mensagem, ajuste o texto e copie. Os campos [entre colchetes] são para você completar.</p>
   <label class="l" for="mName">Nome da cliente (opcional)</label>
   <input type="text" id="mName" maxlength="30" placeholder="Ex.: Bia" autocomplete="off">
@@ -445,7 +445,7 @@ $("#btnManual").addEventListener("click",openManual);
 $("#imgClose").addEventListener("click",function(){$("#mImg").classList.remove("on")});
 
 /* ---------- mensagens ---------- */
-var CATS=["Vaga aberta","Lista de espera","Cancelamento","Sinal","Atraso e falta","Depois do atendimento"];
+var CATS=["Vaga aberta","Lista de espera","Cancelamento","Sinal","Atraso e falta","Depois do atendimento","Datas 2027 (bônus)"];
 var MSGS=[
 {c:0,n:"Aviso de vaga (lista de espera)",t:"Oi, {nome}! Abriu um horário {dia} às {hora} para {servico}{preco}. Você tinha pedido para ser avisada se surgisse vaga. Ainda tem interesse? Se sim, me responde aqui que eu reservo para você."},
 {c:0,n:"Aviso curto de vaga",t:"Oi, {nome}! Abriu um horário {dia} às {hora}. Quer que eu reserve para você?"},
@@ -466,7 +466,13 @@ var MSGS=[
 {c:4,n:"Não apareceu",t:"Oi, {nome}, tudo bem? Seu horário era hoje às {hora} e não te vi. Aconteceu alguma coisa? Se quiser, remarco com você."},
 {c:5,n:"Agradecer e pedir autorização de foto",t:"Foi um prazer te atender, {nome}! Se você gostou do resultado, posso postar uma foto? Só publico com a sua autorização."},
 {c:5,n:"Lembrar da manutenção",t:"Oi, {nome}! Já está chegando a hora da manutenção. Quer que eu veja um horário para {dia}?"},
-{c:5,n:"Pedir indicação",t:"{nome}, se alguma amiga quiser agendar comigo, pode passar meu contato. Vou ficar feliz em atender!"}
+{c:5,n:"Pedir indicação",t:"{nome}, se alguma amiga quiser agendar comigo, pode passar meu contato. Vou ficar feliz em atender!"},
+{c:6,n:"Carnaval (terça, 9/2/2027)",t:"Oi, {nome}! O Carnaval está chegando (terça-feira de Carnaval é dia 9/2). Estou organizando minha agenda dessa semana. Quer garantir seu horário antes ou depois do feriado? Me responde aqui que eu reservo para você."},
+{c:6,n:"Páscoa (domingo, 28/3/2027)",t:"Oi, {nome}! A Páscoa é dia 28/3 e quero deixar suas unhas prontas para a data. Tenho [dia e horário] e [dia e horário] livres antes do feriado. Qual prefere?"},
+{c:6,n:"Dia das Mães (domingo, 9/5/2027)",t:"Oi, {nome}! O Dia das Mães é dia 9/5. Se quiser as unhas feitas para a data, os horários da semana antes costumam encher. Quer que eu reserve o seu? Também posso reservar para a sua mãe, se ela quiser vir."},
+{c:6,n:"Dia dos Namorados (sábado, 12/6/2027)",t:"Oi, {nome}! O Dia dos Namorados é dia 12/6. Já estou montando a agenda da semana. Quer deixar o seu horário marcado? Me diz o dia que fica melhor para você."},
+{c:6,n:"Dia dos Pais (domingo, 8/8/2027)",t:"Oi, {nome}! O Dia dos Pais é dia 8/8. Se você vai a algum almoço ou encontro e quer as unhas feitas, me avise que eu vejo um horário. Tenho [dia e horário] livre."},
+{c:6,n:"Black Friday (sexta, 26/11/2027)",t:"Oi, {nome}! Na semana da Black Friday (dia 26/11) vou ter [condição que você realmente oferece, ex.: pacote ou horário com valor especial]. As vagas são limitadas a [número]. Quer que eu guarde a sua?"}
 ];
 var curCat=0;
 function fillMsg(t,forVaga){

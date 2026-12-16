@@ -1,5 +1,5 @@
 /* NailFlow service worker: cache do app para uso offline. Mude VERSION ao publicar atualizações. */
-const VERSION = 'nailflow-v1.1.0';
+const VERSION = 'nailflow-v1.2.0';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png',
   './fonts/Display-400-normal.woff', './fonts/Display-400-italic.woff', './fonts/Body-400-normal.woff', './fonts/Body-700-normal.woff'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES))); });
