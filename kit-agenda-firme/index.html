@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#491d29">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Agenda Firme">
+<meta name="robots" content="noindex">
+<title>NailFlow | Kit Agenda Firme</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+@font-face{font-family:NFDisplay;font-weight:400;font-style:normal;font-display:swap;src:url(fonts/Display-400-normal.woff) format("woff")}
+@font-face{font-family:NFDisplay;font-weight:400;font-style:italic;font-display:swap;src:url(fonts/Display-400-italic.woff) format("woff")}
+@font-face{font-family:NFBody;font-weight:400;font-style:normal;font-display:swap;src:url(fonts/Body-400-normal.woff) format("woff")}
+@font-face{font-family:NFBody;font-weight:700;font-style:normal;font-display:swap;src:url(fonts/Body-700-normal.woff) format("woff")}
+:root{--bord:#491d29;--bord2:#6b2a3c;--creme:#faf6f1;--creme2:#f1e8df;--rose:#e9c9c4;--ouro:#b8895a;--txt:#2a1219;--mut:#76606a;--ok:#2f7d57;--line:#e4d6cb;
+--serif:NFDisplay,Georgia,"Times New Roman",serif;--sans:NFBody,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--creme);color:var(--txt);font-family:var(--sans);font-size:16px;line-height:1.45}
+body{min-height:100vh;min-height:100dvh;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px}
+header.top{background:var(--bord);color:var(--creme);padding:calc(14px + env(safe-area-inset-top)) 16px 14px}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;padding:0}
+.logo{font-family:var(--serif);font-style:italic;font-size:28px;letter-spacing:.2px}
+.sub{font-size:12px;opacity:.8}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0}
+h2{font-size:26px;line-height:1.15;color:var(--bord)}
+h3{font-size:20px;color:var(--bord)}
+p{margin:.35em 0}
+.muted{color:var(--mut);font-size:14px}
+.view{display:none;padding-top:16px}
+.view.on{display:block}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
+.card.dark{background:var(--bord);color:var(--creme);border-color:var(--bord)}
+label.l{display:block;font-weight:700;font-size:14px;margin:14px 0 6px;color:var(--bord)}
+label.l:first-child{margin-top:0}
+input[type=text],input[type=number],input[type=time],input[type=date],input[type=month],textarea,select{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fffdfb;color:var(--txt);min-height:48px}
+textarea{min-height:130px;resize:vertical;line-height:1.5}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--bord2);border-color:var(--bord2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.chips.scroll{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.chips.scroll::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1.5px solid var(--line);background:#fff;color:var(--txt);border-radius:999px;padding:10px 16px;font:inherit;font-size:15px;min-height:44px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--bord);border-color:var(--bord);color:#fff}
+.row{display:flex;gap:10px}
+.row>*{flex:1;min-width:0}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;padding:14px 18px;border:0;border-radius:14px;background:var(--bord);color:#fff;font:inherit;font-weight:700;font-size:17px;cursor:pointer;text-align:center;text-decoration:none}
+.btn.sec{background:#fff;color:var(--bord);border:1.5px solid var(--bord)}
+.btn.gold{background:var(--ouro)}
+.btn.ghost{background:transparent;color:var(--bord);min-height:44px;font-size:15px;font-weight:400;text-decoration:underline}
+.btn:disabled{opacity:.5}
+.btn:active{transform:scale(.985)}
+.price-wrap{position:relative}
+.price-wrap span{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--mut);font-weight:700}
+.price-wrap input{padding-left:42px}
+.sw{display:flex;gap:10px}
+.sw button{flex:1;border:2px solid var(--line);border-radius:12px;padding:8px 6px;background:#fff;font:inherit;font-size:13px;min-height:64px;cursor:pointer}
+.sw button i{display:block;height:22px;border-radius:6px;margin-bottom:6px;border:1px solid #0002}
+.sw button[aria-pressed=true]{border-color:var(--bord);box-shadow:0 0 0 2px var(--bord) inset}
+#stage img,#stage canvas{display:block;width:100%;height:auto;border-radius:14px;background:#ddd;aspect-ratio:9/16}
+#stage{max-width:300px;margin:6px auto 14px}
+.steps{display:flex;gap:6px;margin-bottom:12px}
+.steps span{flex:1;text-align:center;font-size:12px;color:var(--mut);padding:7px 2px;border-radius:999px;background:var(--creme2)}
+.steps span.on{background:var(--bord);color:#fff}
+.steps span.done{background:var(--rose);color:var(--bord)}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:#fffdfb;border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:20}
+nav.tabs button{flex:1;border:0;background:none;padding:8px 2px 9px;font:inherit;font-size:11.5px;color:var(--mut);min-height:60px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav.tabs button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav.tabs button[aria-current=page]{color:var(--bord);font-weight:700}
+.msg{border:1px solid var(--line);border-radius:14px;margin:8px 0;background:#fff;overflow:hidden}
+.msg>button{width:100%;text-align:left;border:0;background:none;padding:14px;font:inherit;display:flex;justify-content:space-between;gap:8px;min-height:52px;cursor:pointer}
+.msg>button b{color:var(--bord)}
+.msg .body{padding:0 14px 14px;display:none}
+.msg.open .body{display:block}
+.msg.open>button{background:var(--creme2)}
+.pill{display:inline-block;font-size:11px;background:var(--rose);color:var(--bord);padding:3px 9px;border-radius:999px;margin-left:6px;vertical-align:middle}
+.day{display:flex;gap:12px;align-items:flex-start;padding:12px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.day:last-child{border-bottom:0}
+.day input{width:26px;height:26px;margin-top:2px;accent-color:var(--bord);flex:0 0 auto}
+.day b{display:block}
+.day.done b{text-decoration:line-through;color:var(--mut)}
+.day small{color:var(--mut);display:block;font-size:13.5px}
+.bar{height:10px;background:var(--creme2);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--bord);width:0;transition:width .3s}
+.res{font-family:var(--serif);font-size:44px;color:var(--bord);line-height:1}
+.note{background:#fff7e6;border:1px solid #f0d9a5;border-radius:12px;padding:12px 14px;font-size:14px}
+.toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:#2a1219;color:#fff;padding:12px 18px;border-radius:999px;opacity:0;transition:.25s;z-index:60;font-size:15px;max-width:90vw;text-align:center;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.modal{position:fixed;inset:0;background:#2a1219cc;z-index:50;display:none;align-items:flex-end;justify-content:center}
+.modal.on{display:flex}
+.modal .sheet{background:var(--creme);border-radius:22px 22px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom));width:100%;max-width:560px;max-height:92vh;overflow:auto}
+.modal.center{align-items:center;padding:14px}
+.modal.center .sheet{border-radius:22px}
+.modal img{width:100%;max-width:320px;display:block;margin:10px auto;border-radius:12px}
+details summary{cursor:pointer;font-weight:700;color:var(--bord);padding:10px 0;min-height:44px}
+input[type=range]{width:100%;accent-color:var(--bord);min-height:34px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpi{background:var(--creme2);border-radius:14px;padding:12px}
+.kpi small{display:block;color:var(--mut);font-size:12.5px}
+.kpi b{font-size:20px;color:var(--bord)}
+ul.tight{padding-left:20px;margin:6px 0}
+.hide{display:none!important}
+.banner{background:#fff7e6;border:1px solid #f0d9a5;border-radius:14px;padding:12px 14px;margin:12px 0;font-size:14.5px}
+.banner b{color:var(--bord)}
+.banner .row{margin-top:10px}
+.banner .btn{min-height:46px;font-size:15px}
+.upd{position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:70;background:var(--bord);color:#fff;border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:center;box-shadow:0 10px 30px #0006;max-width:536px;margin:0 auto}
+.upd span{flex:1;font-size:15px}
+.upd button{border:0;border-radius:10px;background:var(--ouro);color:#fff;font:inherit;font-weight:700;padding:10px 16px;min-height:44px}
+.saveimg{border:2px dashed var(--ouro);border-radius:14px;padding:12px;margin-top:10px;background:#fffaf2;font-size:14.5px}
+.modal .sheet b.big{font-size:19px;color:var(--bord);display:block;text-align:center}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.dsrc a{word-break:break-all}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><div><div class="logo">NailFlow</div><div class="sub">Kit Agenda Firme</div></div></div></header>
+<main class="wrap">
+
+<section class="view on" id="v-politica" aria-label="Política de cancelamento">
+  <h2>Sua política de cancelamento</h2>
+  <p class="muted">Ajuste seus combinados e escolha o tom. O texto muda sozinho. Copie e cole no perfil, no destaque ou no WhatsApp.</p>
+  <div class="card">
+    <div class="grid2">
+      <div><label class="l" for="cfgAviso">Aviso mínimo (horas)</label><input type="number" inputmode="numeric" id="cfgAviso" min="0"></div>
+      <div><label class="l" for="cfgAtraso">Tolerância de atraso (min)</label><input type="number" inputmode="numeric" id="cfgAtraso" min="0"></div>
+    </div>
+    <label class="l" for="cfgSinal">Sinal (R$), se você cobrar</label>
+    <div class="price-wrap"><span>R$</span><input type="number" inputmode="decimal" id="cfgSinal" min="0" step="0.5"></div>
+  </div>
+  <label class="l">Tom</label>
+  <div class="chips" id="toneChips"></div>
+  <div class="card">
+    <h3>Texto completo</h3>
+    <textarea id="polFull" aria-label="Texto completo da política"></textarea>
+    <button class="btn" id="polCopy" type="button" style="margin-top:10px">Copiar texto completo</button>
+  </div>
+  <div class="card">
+    <h3>Versão curta</h3>
+    <p class="muted">Para destaque, bio ou Status.</p>
+    <textarea id="polShort" aria-label="Versão curta" style="min-height:90px"></textarea>
+    <button class="btn sec" id="polCopyS" type="button" style="margin-top:10px">Copiar versão curta</button>
+  </div>
+  <div class="note">São modelos de combinado, não aconselhamento jurídico. Escreva só o que você vai cumprir e deixe a regra clara para a cliente antes de confirmar o horário. Se cobrar sinal, combine como ele será devolvido ou usado em cada situação.</div>
+</section>
+
+<section class="view" id="v-mensagens" aria-label="Mensagens">
+  <h2>12 mensagens de agenda</h2>
+  <p class="muted">Confirmação, sinal e remarcação. Toque, ajuste e copie. O que ficar entre [colchetes] é para você completar.</p>
+  <div class="card">
+    <div class="row"><div><label class="l" for="mNome">Nome</label><input type="text" id="mNome" maxlength="30" autocomplete="off" placeholder="Bia"></div><div><label class="l" for="mHora">Horário</label><input type="text" id="mHora" maxlength="10" autocomplete="off" placeholder="15h"></div></div>
+    <label class="l" for="mDia">Dia</label><input type="text" id="mDia" maxlength="20" autocomplete="off" placeholder="quinta, 14/10">
+  </div>
+  <div id="msgList"></div>
+</section>
+
+<section class="view" id="v-artes" aria-label="Artes de política">
+  <h2>3 artes de política</h2>
+  <p class="muted">Imagens para fixar no perfil ou postar no Status. Os números vêm da aba Política. Pode editar o texto.</p>
+  <div class="chips scroll" id="aType"></div>
+  <div class="sw" id="aSty" style="margin:6px 0 10px"><button type="button" data-s="0" aria-pressed="true"><i style="background:linear-gradient(#6b2a3c,#2a1219)"></i>Bordô</button><button type="button" data-s="1" aria-pressed="false"><i style="background:linear-gradient(#faf6f1,#e9c9c4)"></i>Creme</button></div>
+  <div class="chips" id="aFmt"><button type="button" class="chip" data-f="0" aria-pressed="true">Story 9:16</button><button type="button" class="chip" data-f="1" aria-pressed="false">Feed 4:5</button></div>
+  <div class="card">
+    <label class="l" for="aT">Título</label><input type="text" id="aT" maxlength="40" autocomplete="off">
+    <label class="l" for="a1">Linha 1</label><input type="text" id="a1" maxlength="80" autocomplete="off">
+    <label class="l" for="a2">Linha 2</label><input type="text" id="a2" maxlength="80" autocomplete="off">
+    <label class="l" for="a3">Linha 3</label><input type="text" id="a3" maxlength="80" autocomplete="off">
+    <div class="note hide" id="aWarn" style="margin-top:12px">Troque o que está entre [colchetes] antes de baixar.</div>
+    <button type="button" class="btn ghost" id="aReset">Voltar ao texto inicial desta arte</button>
+  </div>
+  <div class="card">
+    <div id="aStage" style="margin:0 auto 14px"></div>
+    <div class="row"><button class="btn" id="aShare" type="button">Compartilhar</button><button class="btn sec" id="aDown" type="button">Baixar</button></div>
+    <p class="muted" style="margin-top:10px">O nome do espaço e a chamada vêm de Mais. No iPhone, Baixar abre a imagem: segure o dedo nela e escolha "Salvar na biblioteca de fotos".</p>
+  </div>
+</section>
+
+<section class="view" id="v-datas" aria-label="Datas de 2027">
+  <h2>12 datas de 2027</h2>
+  <p class="muted">Datas para planejar vagas e avisos, com uma ideia e um texto para cada. Os textos são sugestões: não prometem desconto nem resultado, e você só anuncia o que vai cumprir. Datas conferidas em 16/12/2026; confirme de novo perto da data.</p>
+  <div id="dtList"></div>
+  <div class="card dsrc"><h3>Fontes das datas</h3>
+    <ul class="tight muted">
+      <li>Carnaval, Páscoa, Dia da Mulher, Dia das Mães, Dia dos Namorados, Dia dos Pais, Dia das Crianças e Natal: <a href="https://www.calendarr.com/brasil/calendario-2027/">calendarr.com/brasil/calendario-2027</a> e, para Carnaval, Páscoa e Natal, <a href="https://www.datascomemorativas.me/2027/feriados">datascomemorativas.me/2027/feriados</a></li>
+      <li>Dia Nacional do Manicure (18 de janeiro): Lei nº 12.592/2012, art. 5º, <a href="https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/Lei/L12592.htm">planalto.gov.br</a></li>
+      <li>Dia do Cliente (15 de setembro): <a href="https://www.infomoney.com.br/guias/dia-do-cliente-como-surgiu-data/">infomoney.com.br</a></li>
+      <li>Black Friday (26 de novembro de 2027): <a href="https://days.to/when-is/black-friday/2027">days.to</a></li>
+      <li>Réveillon: 31 de dezembro, data fixa do calendário.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="view" id="v-mais" aria-label="Ajustes e backup">
+  <h2>Meu espaço e backup</h2>
+  <div class="card">
+    <h3>Meu espaço</h3>
+    <label class="l" for="pStudio">Nome (seu nome ou do espaço)</label><input type="text" id="pStudio" maxlength="28" placeholder="Ex.: Studio da Bia">
+    <label class="l" for="pContact">Chamada nas artes</label><input type="text" id="pContact" maxlength="34" placeholder="Ex.: Chame no direct">
+  </div>
+  <div class="card">
+    <h3>Cópia de segurança</h3>
+    <div class="note"><b>Seus dados ficam só neste celular</b>, dentro do navegador. Se você limpar os dados do navegador, trocar de aparelho ou desinstalar, eles somem. Baixe uma cópia de vez em quando.</div>
+    <p class="muted" id="lastBackup"></p>
+    <button class="btn" id="btnExport" type="button">Baixar cópia (JSON)</button>
+    <label class="btn sec" for="fImport" style="margin-top:10px;cursor:pointer" role="button" tabindex="0">Restaurar uma cópia</label>
+    <input type="file" id="fImport" accept="application/json,.json" class="hide">
+    <button class="btn ghost" id="btnReset" type="button">Apagar tudo deste aparelho</button>
+  </div>
+  <div class="card">
+    <h3>Instalar na tela inicial</h3>
+    <button class="btn sec hide" id="btnInstall" type="button">Instalar o Kit</button>
+    <p class="muted">No iPhone (Safari): Compartilhar e "Adicionar à Tela de Início". No Android (Chrome): menu de três pontos e "Instalar app".</p>
+    <p class="muted" id="offlineTxt"></p>
+  </div>
+  <div class="card">
+    <h3>Ajuda</h3>
+    <p class="muted">Dúvida, problema ou reembolso (7 dias): <a href="mailto:lucas.vin2008@gmail.com">lucas.vin2008@gmail.com</a></p>
+    <p class="muted">Kit Agenda Firme versão <span id="ver"></span>. O app não envia mensagens por você e não garante que clientes deixem de faltar.</p>
+  </div>
+</section>
+</main>
+
+<nav class="tabs" aria-label="Menu principal"><button data-tab="politica" aria-current="page"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/></svg>Política</button><button data-tab="mensagens"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>Mensagens</button><button data-tab="artes"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M5 18l5-5 3 3 2-2 4 4"/></svg>Artes</button><button data-tab="datas"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>Datas</button><button data-tab="mais"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>Mais</button></nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="modal" id="mWarn" role="dialog" aria-modal="true" aria-labelledby="wTitle"><div class="sheet"><h2 id="wTitle">Antes de começar</h2><p><b>Seus dados ficam só neste celular.</b> Seus combinados e textos ficam guardados no navegador. Se você limpar os dados dele, trocar de aparelho ou desinstalar o app, tudo some. Baixe uma cópia em <b>Mais</b> de vez em quando.</p><button class="btn" id="wOk" type="button">Entendi, vamos começar</button></div></div>
+<div class="modal center" id="mImg"><div class="sheet"><b class="big">Segure o dedo na imagem e escolha "Salvar na biblioteca de fotos" (iPhone) ou "Baixar imagem" (Android).</b><img id="imgManual" alt="Arte gerada"><button class="btn" id="imgClose" type="button">Fechar</button></div></div>
+<script>
+(function(){
+"use strict";
+var VERSION="1.0.0",KEY="nailflow.kit.v1";
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+function def(){return {cfg:{aviso:"24",atraso:"15",sinal:"20"},profile:{studio:"",contact:"Chame no direct"},m:{nome:"",dia:"",hora:""},tone:0,art:{n:0,style:0,fmt:0,txt:{}},warned:false,lastBackup:0}}
+var S=load();
+function load(){try{var o=JSON.parse(localStorage.getItem(KEY)||"null"),d=def();if(o&&typeof o==="object"){for(var k in d){if(o[k]!==undefined)d[k]=(typeof d[k]==="object"&&d[k]&&!Array.isArray(d[k]))?Object.assign(d[k],o[k]):o[k]}}return d}catch(e){return def()}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("Não consegui salvar neste navegador.")}}
+function toast(t){var el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(function(){el.classList.remove("on")},2600)}
+function isIOS(){return /iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)}
+function go(tab){$$(".view").forEach(function(v){v.classList.toggle("on",v.id==="v-"+tab)});$$("nav.tabs button").forEach(function(b){if(b.dataset.tab===tab)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});window.scrollTo(0,0);if(tab==="politica")renderPol();if(tab==="mensagens")renderMsgs();if(tab==="artes")aUI();if(tab==="mais")fillProfile()}
+$$("nav.tabs button").forEach(function(b){b.addEventListener("click",function(){go(b.dataset.tab)})});
+document.addEventListener("click",function(e){var g=e.target.closest("[data-go]");if(g)go(g.dataset.go)});
+function mkChip(txt,pressed,fn){var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=txt;b.setAttribute("aria-pressed",pressed?"true":"false");b.addEventListener("click",fn);return b}
+function copy(txt){
+  function fb(){var t=document.createElement("textarea");t.value=txt;t.style.position="fixed";t.style.opacity="0";document.body.appendChild(t);t.select();try{document.execCommand("copy");toast("Texto copiado")}catch(e){toast("Não consegui copiar. Segure o texto e escolha Copiar.")}t.remove()}
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(function(){toast("Texto copiado")},fb)}else fb();
+}
+function dlBlob(b,name){var u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000)}
+var fontsReady=null;function ensureFonts(){if(!fontsReady){fontsReady=Promise.all([document.fonts.load('italic 100px NFDisplay'),document.fonts.load('100px NFDisplay'),document.fonts.load('700 40px NFBody'),document.fonts.load('400 40px NFBody')]).catch(function(){})}return fontsReady}
+function fill(t){var c=S.cfg,p=S.profile,m=S.m;var map={studio:(p.studio||"").trim()||"[seu nome]",aviso:c.aviso||"[24]",atraso:c.atraso||"[15]",sinal:c.sinal||"[valor]",nome:(m.nome||"").trim()||"[nome]",dia:(m.dia||"").trim()||"[dia]",hora:(m.hora||"").trim()||"[horário]"};return t.replace(/\{(\w+)\}/g,function(_,k){return map[k]!==undefined?map[k]:""})}
+
+/* ---------- POLITICA ---------- */
+var TONES=[
+{n:"Leve",short:"Combinados do {studio}: avise com {aviso} horas se precisar remarcar. Tolerância de {atraso} minutos. Imprevisto acontece: converse comigo.",
+ t:"Combinados do {studio}\n\nOi! Para o atendimento ficar tranquilo para todas, combinamos assim:\n\n• Se precisar remarcar ou cancelar, me avise com pelo menos {aviso} horas de antecedência. Assim consigo oferecer o horário para outra pessoa.\n• Tenho tolerância de {atraso} minutos de atraso. Se for atrasar, me avise para eu ver o que dá para fazer.\n• Imprevisto acontece e eu entendo. É só conversar comigo.\n\nObrigada por cuidar do meu tempo como eu cuido do seu!"},
+{n:"Firme",short:"Política do {studio}: cancelar ou remarcar com no mínimo {aviso} horas de aviso. Atraso: tolerância de {atraso} minutos. Horário reservado só após a minha confirmação.",
+ t:"Política de agendamento · {studio}\n\n1. Cancelamentos e remarcações: avisar com no mínimo {aviso} horas de antecedência.\n2. Avisos fora desse prazo ou falta sem aviso: o novo horário depende da disponibilidade da agenda.\n3. Atraso: tolerância de {atraso} minutos. Depois disso, o atendimento pode ser ajustado ou remarcado.\n4. O horário só fica reservado depois da minha confirmação.\n\nAo agendar, você concorda com estas regras."},
+{n:"Com sinal",short:"Reserva no {studio}: sinal de R$ {sinal} por Pix, descontado do total. Remarcação com {aviso} horas de aviso mantém o sinal para o novo horário.",
+ t:"Reserva com sinal · {studio}\n\n• Para reservar, trabalho com sinal de R$ {sinal}, pago por Pix. Ele é descontado do valor do atendimento.\n• Remarcação com {aviso} horas de antecedência: o sinal vale para o novo horário.\n• Cancelamento fora do prazo ou falta sem aviso: o sinal fica para cobrir o horário que ficou reservado.\n• Atraso: tolerância de {atraso} minutos.\n• O horário só fica reservado depois de recebido o sinal e confirmado por mim.\n\nQualquer dúvida, é só perguntar antes de reservar."}
+];
+function renderPol(){
+  $("#cfgAviso").value=S.cfg.aviso;$("#cfgAtraso").value=S.cfg.atraso;$("#cfgSinal").value=S.cfg.sinal;
+  var tc=$("#toneChips");tc.innerHTML="";TONES.forEach(function(t,i){tc.appendChild(mkChip(t.n,i===S.tone,function(){S.tone=i;save();renderPol()}))});
+  var T=TONES[S.tone];$("#polFull").value=fill(T.t);$("#polShort").value=fill(T.short);
+  [$("#polFull"),$("#polShort")].forEach(function(ta){ta.style.height="auto";ta.style.height=Math.max(130,ta.scrollHeight+4)+"px"});
+}
+[["cfgAviso","aviso"],["cfgAtraso","atraso"],["cfgSinal","sinal"]].forEach(function(a){$("#"+a[0]).addEventListener("input",function(){S.cfg[a[1]]=this.value;save();renderPol()})});
+$("#polCopy").addEventListener("click",function(){copy($("#polFull").value)});
+$("#polCopyS").addEventListener("click",function(){copy($("#polShort").value)});
+
+/* ---------- MENSAGENS ---------- */
+var MSGS=[
+["Pedir o sinal","Para reservar seu horário {dia} às {hora} ({servico}), trabalho com sinal de R$ {sinal}, descontado do total no dia. Posso te passar a chave Pix?"],
+["Sinal recebido","Recebi o sinal, {nome}, obrigada! Seu horário está reservado: {dia} às {hora}. Se precisar mudar, me avise com {aviso} horas de antecedência para o sinal valer no novo horário."],
+["Cobrar o sinal pendente","Oi, {nome}! Ainda não vi o sinal de R$ {sinal} do horário de {dia} às {hora}. Ele só fica reservado depois do sinal; se ainda tiver interesse, me avise para eu segurar o horário para você."],
+["Confirmar com 48 horas","Oi, {nome}! Passando para lembrar do seu horário {dia} às {hora}. Está tudo certo para você? Me responde por aqui para eu confirmar."],
+["Confirmar na véspera","Oi, {nome}! Amanhã é o seu horário, às {hora}. Posso contar com você? Se precisar remarcar, me avise até hoje para eu oferecer o horário a outra pessoa."],
+["Lembrete no dia","Bom dia, {nome}! Hoje é o seu dia, às {hora}. Te espero. Se houver qualquer imprevisto, me avise o quanto antes."],
+["Cliente pede para remarcar a tempo","Claro, {nome}, obrigada por avisar com antecedência! Tenho [dia e hora] e [dia e hora]. Qual fica melhor? O sinal já vale para o novo horário."],
+["Remarcação fora do prazo","Entendo, {nome}. Como o aviso veio com menos de {aviso} horas, o horário não pôde ser oferecido a outra pessoa e o sinal cobre essa reserva. Quer escolher uma nova data? Tenho [dia e hora]."],
+["Eu preciso remarcar","Oi, {nome}! Tive um imprevisto e preciso remarcar o seu horário de {dia} às {hora}. Peço desculpas pelo transtorno. Posso oferecer [dia e hora] ou [dia e hora]?"],
+["Atraso da cliente","Oi, {nome}! Seu horário das {hora} está reservado aqui. Em quanto tempo você consegue chegar? Tenho tolerância de {atraso} minutos; passando disso, talvez eu precise ajustar o atendimento."],
+["Não apareceu","Oi, {nome}, tudo bem? Seu horário era hoje às {hora} e não te vi por aqui. Aconteceu alguma coisa? Se quiser, vejo uma nova data com você."],
+["Lembrar a política a quem vai agendar","Oi, {nome}! Antes de fecharmos, deixo aqui os meus combinados: remarcação com {aviso} horas de antecedência, tolerância de {atraso} minutos de atraso e sinal de R$ {sinal} para reservar. Tudo certo para você?"]
+];
+function fillM(t){return fill(t.replace("{servico}","[serviço]"))}
+function renderMsgs(){
+  $("#mNome").value=S.m.nome;$("#mDia").value=S.m.dia;$("#mHora").value=S.m.hora;
+  var L=$("#msgList");L.innerHTML="";
+  MSGS.forEach(function(m,i){
+    var el=document.createElement("div");el.className="msg";
+    el.innerHTML='<button type="button" aria-expanded="false"><b></b><span aria-hidden="true">+</span></button><div class="body"><textarea></textarea><div class="row" style="margin-top:10px"><button class="btn" type="button" data-copy>Copiar</button><a class="btn sec" target="_blank" rel="noopener" data-wa href="#">WhatsApp</a></div></div>';
+    $("b",el).textContent=(i+1)+". "+m[0];var ta=$("textarea",el),btn=$("button",el);ta.setAttribute("aria-label",m[0]);
+    function wa(){$("[data-wa]",el).href="https://wa.me/?text="+encodeURIComponent(ta.value)}
+    btn.addEventListener("click",function(){var o=el.classList.toggle("open");btn.setAttribute("aria-expanded",o);if(o){ta.value=fillM(m[1]);ta.style.height="auto";ta.style.height=Math.max(130,ta.scrollHeight+4)+"px";wa()}});
+    ta.addEventListener("input",wa);$("[data-copy]",el).addEventListener("click",function(){copy(ta.value)});
+    L.appendChild(el);
+  });
+}
+[["mNome","nome"],["mDia","dia"],["mHora","hora"]].forEach(function(a){$("#"+a[0]).addEventListener("input",function(){S.m[a[1]]=this.value;save();$$("#msgList .msg.open").forEach(function(el){var i=$$("#msgList .msg").indexOf(el);$("textarea",el).value=fillM(MSGS[i][1])})})});
+
+/* ---------- ARTES ---------- */
+var ARTS=[
+{n:"Como reservar",d:["Como reservar","Escolha o serviço, o dia e o horário","Envie o sinal de R$ {sinal} por Pix","Receba a minha confirmação"]},
+{n:"Remarcar e cancelar",d:["Precisa remarcar?","Avise com {aviso} horas de antecedência","No prazo, o sinal vale para o novo horário","Fora do prazo, o sinal cobre o horário reservado"]},
+{n:"Atrasos e faltas",d:["Combinados do horário","Tolerância de {atraso} minutos de atraso","Vai se atrasar? Me avise assim que souber","Faltou sem avisar? Converse comigo para remarcar"]}
+];
+var aC={tick:0,blob:null,file:null,url:null},aCv=document.createElement("canvas");
+function aTxt(){var A=S.art;if(!A.txt)A.txt={};if(!A.txt[A.n]){A.txt[A.n]=ARTS[A.n].d.map(function(x){return x})}return A.txt[A.n]}
+function wrap(c,text,maxW){var words=String(text).split(/\s+/),lines=[],cur="";words.forEach(function(w){var t=cur?cur+" "+w:w;if(c.measureText(t).width>maxW&&cur){lines.push(cur);cur=w}else cur=t});if(cur)lines.push(cur);return lines}
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function aText(c,txt,x,y,maxW,font,size,min,color,lh,align,maxLines,dry){var s=size,lines;for(;;){c.font=font.replace("{s}",s);lines=wrap(c,txt||" ",maxW);if(lines.length<=maxLines||s<=min)break;s-=4}if(!dry){c.fillStyle=color;c.textAlign=align;c.textBaseline="alphabetic";lines.forEach(function(l,i){c.fillText(l,x,y+s*.95+i*s*lh)})}return {y:y+lines.length*s*lh,h:lines.length*s*lh}}
+var SF="italic {s}px NFDisplay, Georgia, serif",SN="400 {s}px NFBody, system-ui, sans-serif",SB="700 {s}px NFBody, system-ui, sans-serif";
+function aDraw(c,W,H,tx,dark){
+  var th=dark?{b0:"#6b2a3c",b1:"#2a1219",fr:"#b8895a88",t:"#faf6f1",x:"#faf6f1",st:"#e9c9c4",dot:"#b8895a",dn:"#fff",cb:"#b8895a",cf:"#fff"}:{b0:"#faf6f1",b1:"#f1e8df",fr:"#b8895a",t:"#491d29",x:"#2a1219",st:"#b8895a",dot:"#491d29",dn:"#fff",cb:"#491d29",cf:"#fff"};
+  var g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,th.b0);g.addColorStop(1,th.b1);c.fillStyle=g;c.fillRect(0,0,W,H);
+  c.strokeStyle=th.fr;c.lineWidth=3;rr(c,44,44,W-88,H-88,34);c.stroke();
+  var story=H>1600,studio=(S.profile.studio||"").trim(),cx=W/2;
+  if(studio){c.font=SB.replace("{s}",34);c.fillStyle=th.st;c.textAlign="center";c.textBaseline="alphabetic";c.fillText(studio.toUpperCase(),cx,130)}
+  var y=(story?260:190);
+  y=aText(c,tx[0],cx,y,W-200,SF,story?130:110,64,th.t,1.05,"center",2).y+(story?70:40);
+  var avail=(H-(story?420:330))-y,rh=Math.min(story?300:230,Math.floor(avail/3));
+  for(var i=1;i<=3;i++){var yy=y+(i-1)*rh;
+    c.beginPath();c.arc(150,yy+rh/2-10,44,0,7);c.fillStyle=th.dot;c.fill();c.fillStyle=th.dn;c.font="400 50px NFDisplay, Georgia, serif";c.textAlign="center";c.textBaseline="middle";c.fillText(String(i),150,yy+rh/2-6);
+    var m=aText(c,fill(tx[i]),230,yy,W-230-100,SB,50,32,th.x,1.2,"left",3,true);
+    aText(c,fill(tx[i]),230,yy+(rh-m.h)/2-10,W-230-100,SB,50,32,th.x,1.2,"left",3);
+  }
+  var cta=(S.profile.contact||"").trim();
+  if(cta){c.font="700 40px NFBody, system-ui, sans-serif";var w=c.measureText(cta).width+76;c.fillStyle=th.cb;rr(c,cx-w/2,H-(story?330:250),w,84,42);c.fill();c.fillStyle=th.cf;c.textAlign="center";c.textBaseline="middle";c.fillText(cta,cx,H-(story?330:250)+44)}
+}
+function aHasBr(){return /\[[^\]]*\]/.test(aTxt().map(fill).join(" "))}
+function aRender(){ensureFonts().then(function(){
+  var A=S.art,W=1080,H=A.fmt?1350:1920;aCv.width=W;aCv.height=H;aDraw(aCv.getContext("2d"),W,H,aTxt().map(function(t,i){return i?t:fill(t)}),A.style===0);
+  var st=$("#aStage");if(st.firstChild!==aCv){st.innerHTML="";st.appendChild(aCv)}aCv.style.cssText="display:block;width:100%;height:auto;border-radius:14px";st.style.maxWidth=A.fmt?"360px":"300px";
+  var my=++aC.tick;aC.blob=null;aC.file=null;clearTimeout(aRender.t);
+  aRender.t=setTimeout(function(){aCv.toBlob(function(b){if(my!==aC.tick||!b)return;if(aC.url)URL.revokeObjectURL(aC.url);aC.blob=b;aC.url=URL.createObjectURL(b);try{aC.file=new File([b],"nailflow-politica-"+(A.n+1)+".png",{type:"image/png"})}catch(e){aC.file=null}},"image/png")},200);
+  $("#aWarn").classList.toggle("hide",!aHasBr());
+})}
+function aUI(){
+  var A=S.art,tx=aTxt();
+  var tc=$("#aType");tc.innerHTML="";ARTS.forEach(function(a,i){tc.appendChild(mkChip((i+1)+". "+a.n,i===A.n,function(){A.n=i;save();aUI()}))});
+  $$("#aSty button").forEach(function(b){b.setAttribute("aria-pressed",+b.dataset.s===A.style?"true":"false")});
+  $$("#aFmt .chip").forEach(function(b){b.setAttribute("aria-pressed",+b.dataset.f===A.fmt?"true":"false")});
+  ["aT","a1","a2","a3"].forEach(function(id,k){$("#"+id).value=tx[k]});
+  aRender();
+}
+["aT","a1","a2","a3"].forEach(function(id,k){$("#"+id).addEventListener("input",function(){aTxt()[k]=this.value;save();aRender()})});
+$$("#aSty button").forEach(function(b){b.addEventListener("click",function(){S.art.style=+b.dataset.s;save();aUI()})});
+$$("#aFmt .chip").forEach(function(b){b.addEventListener("click",function(){S.art.fmt=+b.dataset.f;save();aUI()})});
+$("#aReset").addEventListener("click",function(){S.art.txt[S.art.n]=ARTS[S.art.n].d.slice();save();aUI()});
+$("#aShare").addEventListener("click",function(){
+  if(aHasBr()){toast("Troque o que está entre [colchetes] antes de salvar.");return}
+  var f=aC.file,b=aC.blob;if(!f||!b){toast("Quase pronto. Toque de novo em 1 segundo.");return}
+  if(navigator.share&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(function(e){if(e&&e.name==="AbortError")return;toast("Não consegui abrir o compartilhar. Use Baixar.");if(!isIOS())dlBlob(b,f.name)})}
+  else if(isIOS()){$("#imgManual").src=aC.url;$("#mImg").classList.add("on")}else{dlBlob(b,f.name);toast("Imagem baixada.")}
+});
+$("#aDown").addEventListener("click",function(){if(aHasBr()){toast("Troque o que está entre [colchetes] antes de salvar.");return}if(!aC.blob){toast("Quase pronto. Toque de novo.");return}if(isIOS()){$("#imgManual").src=aC.url;$("#mImg").classList.add("on");return}dlBlob(aC.blob,aC.file?aC.file.name:"arte.png");toast("Imagem baixada.")});
+$("#imgClose").addEventListener("click",function(){$("#mImg").classList.remove("on")});
+
+/* ---------- DATAS 2027 ---------- */
+var DATAS=[
+["2027-01-18","Dia Nacional do Cabeleireiro, Barbeiro, Esteticista, Manicure, Pedicure, Depilador e Maquiador","Agradeça a quem confia o cuidado a você e abra a agenda de fevereiro. Boa data para convidar para a lista de espera do ano.","Hoje é o dia nacional dos profissionais da beleza. Obrigada a quem confia o cuidado das mãos e dos pés comigo! Estou abrindo a agenda de [mês]: me chame para escolher o seu horário."],
+["2027-02-09","Carnaval (terça-feira)","Abra horários na semana anterior para quem quer as unhas prontas para o feriado e avise com antecedência se vai folgar.","Agenda de pré-Carnaval aberta! Tenho horários de [dias]. Quer as unhas prontas para a folia? Me chame e escolha o seu."],
+["2027-03-08","Dia Internacional da Mulher","Ação de carinho, sem desconto que você não possa cumprir: um horário dedicado a se cuidar, com o seu serviço de sempre.","Hoje é dia de lembrar de cuidar de si. Se você quer reservar um horário só seu esta semana, tenho [dias e horas]."],
+["2027-03-28","Páscoa (domingo)","Os horários mais disputados costumam ser os da sexta (26) e do sábado (27) antes da Páscoa. Abra e avise com 2 semanas de antecedência.","Páscoa chegando! Tenho horários na semana de [dias]. Reserve o seu com antecedência para não ficar sem."],
+["2027-05-09","Dia das Mães (domingo)","Abra a agenda da semana anterior com 2 a 3 semanas de antecedência. Se oferecer cartão-presente, só venda o que você já tem pronto para entregar.","Dia das Mães chegando: agenda da semana de [datas] aberta. Quer presentear ou se presentear com um horário? Me chame."],
+["2027-06-12","Dia dos Namorados (sábado)","Foque na sexta (11) e na manhã do sábado: unhas para o encontro. Evite prometer encaixe de última hora sem checar a agenda.","Tem encontro marcado? Abri horários na sexta e na manhã de sábado para deixar as unhas prontas. Reserve o seu."],
+["2027-08-08","Dia dos Pais (domingo)","Quem organiza o almoço em família costuma querer o sábado (7) à tarde. Abra uma lista de espera para esse dia.","Almoço em família no domingo? Tenho horários no sábado [horas] para deixar as unhas em dia. Me chame."],
+["2027-09-15","Dia do Cliente","Agradeça, peça indicação de forma natural e, se quiser dar um mimo, calcule o custo antes e anuncie só o que vai cumprir.","Hoje é o Dia do Cliente e eu só tenho a agradecer por você confiar no meu trabalho. Se quiser indicar uma amiga, vou adorar atendê-la."],
+["2027-10-12","Dia das Crianças (terça-feira)","Só se você atende crianças: ofereça horário para mãe e filha juntas, com autorização da responsável para foto e atendimento.","Dia das Crianças: tenho horários para mãe e filha virem juntas em [dias]. Me chame para combinar o serviço."],
+["2027-11-26","Black Friday (sexta-feira)","Se for fazer condição especial, calcule antes o custo do serviço e limite as vagas. Alternativa sem desconto: abra a agenda de dezembro com antecedência.","Black Friday no estúdio: [condição] válida de [data] a [data], com [número] vagas. Reserve por mensagem."],
+["2027-12-25","Natal (sábado)","Abra os horários de 20 a 23/12 e avise cedo; informe o recesso. Quem deixa para última hora costuma encontrar a agenda cheia.","Natal chegando! Tenho horários de [dias] para você ficar prontinha para a ceia. Depois disso, entro em recesso até [data]."],
+["2027-12-31","Réveillon (sexta-feira)","Abra de 28 a 30/12 para quem quer as unhas para a virada e anuncie a data de retorno da agenda de janeiro.","Unhas prontas para a virada! Tenho horários dia [datas]. Em janeiro volto a atender em [data]."]
+];
+var MESES=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"],DSEM=["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
+function renderDatas(){
+  var L=$("#dtList");L.innerHTML="";
+  DATAS.forEach(function(d){var p=d[0].split("-"),dt=new Date(+p[0],+p[1]-1,+p[2]);
+    var el=document.createElement("div");el.className="card";
+    el.innerHTML='<span class="pill" style="margin:0 0 8px;display:inline-block"></span><h3 style="font-size:19px"></h3><p class="muted" style="margin-top:8px"></p><textarea style="min-height:110px;margin-top:6px"></textarea><button class="btn sec" type="button" style="margin-top:8px">Copiar texto</button>';
+    $(".pill",el).textContent=p[2]+" "+MESES[+p[1]-1]+" 2027 · "+DSEM[dt.getDay()];$("h3",el).textContent=d[1];$("p",el).textContent="Ideia: "+d[2];var ta=$("textarea",el);ta.value=d[3];ta.setAttribute("aria-label","Texto para "+d[1]);
+    $("button",el).addEventListener("click",function(){copy(ta.value)});L.appendChild(el);
+  });
+}
+
+/* ---------- MAIS ---------- */
+function fillProfile(){$("#pStudio").value=S.profile.studio;$("#pContact").value=S.profile.contact;lastBk()}
+[["pStudio","studio"],["pContact","contact"]].forEach(function(a){$("#"+a[0]).addEventListener("input",function(){S.profile[a[1]]=this.value;save()})});
+function lastBk(){$("#lastBackup").textContent=S.lastBackup?"Última cópia: "+new Date(S.lastBackup).toLocaleString("pt-BR"):"Você ainda não baixou nenhuma cópia."}
+function exportJson(){var data=JSON.stringify({app:"nailflow-kit",version:VERSION,exportedAt:new Date().toISOString(),data:S},null,1);S.lastBackup=Date.now();save();lastBk();dlBlob(new Blob([data],{type:"application/json"}),"nailflow-kit-copia-"+new Date().toISOString().slice(0,10)+".json");toast("Cópia baixada. Guarde em um lugar seguro.")}
+$("#btnExport").addEventListener("click",exportJson);
+$("#fImport").addEventListener("change",function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);if(o.app!=="nailflow-kit"||!o.data)throw 0;S=Object.assign(def(),o.data);save();init();toast("Cópia restaurada.")}catch(e){toast("Esse arquivo não parece ser uma cópia do Kit Agenda Firme.")}};r.readAsText(f);this.value=""});
+$("#btnReset").addEventListener("click",function(){if(confirm("Apagar todos os dados do Kit neste aparelho? Baixe uma cópia antes se quiser guardar.")){localStorage.removeItem(KEY);S=def();init();toast("Dados apagados.")}});
+var dip=null;window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();dip=e;$("#btnInstall").classList.remove("hide")});
+$("#btnInstall").addEventListener("click",function(){if(dip){dip.prompt();dip=null;this.classList.add("hide")}});
+function showUpd(w){if($("#updBar"))return;var d=document.createElement("div");d.className="upd";d.id="updBar";d.setAttribute("role","status");d.innerHTML='<span>Nova versão do Kit disponível.</span><button type="button">Atualizar</button>';d.querySelector("button").addEventListener("click",function(){this.textContent="Atualizando...";if(w)w.postMessage("skip");else location.reload()});document.body.appendChild(d)}
+if("serviceWorker" in navigator){var reloading=false;navigator.serviceWorker.addEventListener("controllerchange",function(){if(reloading)return;reloading=true;location.reload()});
+  navigator.serviceWorker.register("sw.js").then(function(reg){$("#offlineTxt").textContent="Funciona sem internet depois da primeira abertura.";if(reg.waiting&&navigator.serviceWorker.controller)showUpd(reg.waiting);reg.addEventListener("updatefound",function(){var nw=reg.installing;if(!nw)return;nw.addEventListener("statechange",function(){if(nw.state==="installed"&&navigator.serviceWorker.controller)showUpd(nw)})});try{reg.update()}catch(e){}}).catch(function(){})}
+$("#wOk").addEventListener("click",function(){S.warned=true;save();$("#mWarn").classList.remove("on")});
+function init(){$("#ver").textContent=VERSION;renderPol();renderMsgs();renderDatas();aUI();fillProfile();if(!S.warned)$("#mWarn").classList.add("on")}
+init();
+})();
+
+</script>
+</body>
+</html>
