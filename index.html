@@ -93,13 +93,14 @@ footer a{color:#fff}
   <p><b>Pagamento único de R$ 27.</b> Garantia de 7 dias. No checkout há extras opcionais; o Essencial já resolve o encaixe.</p>
   <a class="btn" id="cta1" href="https://pay.cakto.com.br/v2fsvz5_1469456">Criar meu Story de vaga: R$ 27</a>
   <p class="micro">Pix ou cartão, pelo checkout seguro da Cakto<br>No checkout, a Cakto soma R$ 0,99 de taxa de serviço.</p>
-  <div class="vwrap">
-    <video id="vsl" controls autoplay muted loop playsinline preload="auto" poster="video/vsl-v5-poster.jpg" width="1080" height="1920" aria-label="Vídeo de 29 segundos, sem narração, mostrando o app no celular">
-      <source src="video/vsl-v5.mp4" type="video/mp4">
+  <div class="vwrap" style="position:relative">
+    <video id="vsl" controls autoplay muted loop playsinline preload="auto" poster="video/vsl-v7-poster.jpg" width="1080" height="1920" aria-label="Vídeo de 27 segundos, sem narração, mostrando o app no celular">
+      <source src="video/vsl-v7.mp4" type="video/mp4">
       Seu navegador não reproduziu o vídeo. As telas do app estão logo abaixo.
     </video>
+    <button id="vsl-sound" type="button" style="position:absolute;left:50%;bottom:64px;transform:translateX(-50%);background:#531329;color:#fff;border:0;border-radius:999px;padding:12px 20px;font:700 15px system-ui,sans-serif;box-shadow:0 6px 18px #0006;cursor:pointer">🔊 Toque para ouvir do início</button>
   </div>
-  <p class="cap">29 segundos, com legendas e efeitos sonoros (toque no som para ouvir). Mostra o app real no celular. <span class="ia">A conversa e a agenda do início são exemplos para ilustrar. A foto do Story é de exemplo, gerada por IA; no seu Story entra a foto do seu trabalho.</span></p>
+  <p class="cap">27 segundos, com legendas e efeitos sonoros (toque no som para ouvir). Mostra o app real no celular. <span class="ia">A conversa e a agenda do início são exemplos para ilustrar. A foto do Story é de exemplo, gerada por IA; no seu Story entra a foto do seu trabalho.</span></p>
 </div>
 </section>
 
@@ -266,6 +267,15 @@ footer a{color:#fff}
 (function(){var bar=document.getElementById('bar'),h=document.getElementById('cta1'),f=document.getElementById('cta2');
 function upd(){var a=h.getBoundingClientRect(),b=f.getBoundingClientRect(),vh=innerHeight;var show=a.bottom<0&&!(b.top<vh&&b.bottom>0);bar.classList.toggle('on',show)}
 addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd()})();
+</script>
+<script>
+(function(){var v=document.getElementById('vsl'),b=document.getElementById('vsl-sound');if(!v||!b)return;
+v.load();
+function restart(){v.currentTime=0;v.muted=false;var p=v.play();if(p&&p.catch)p.catch(function(){v.muted=true;v.play();});b.style.display='none';}
+b.addEventListener('click',restart);
+v.addEventListener('play',function(){if(!v.muted)b.style.display='none';});
+v.addEventListener('volumechange',function(){if(!v.muted)b.style.display='none';});
+})();
 </script>
 </body>
 </html>
