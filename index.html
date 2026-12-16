@@ -79,6 +79,27 @@ footer a{color:#fff}
 @media (min-width:720px){h1{font-size:46px}h2{font-size:36px}.shots{overflow:visible;justify-content:center}.shots figure{flex:0 1 30%}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar{transition:none}}
 </style>
+<script>
+/* Meta Pixel: preencha PIXEL_ID (so numeros). Vazio = nao faz nada. */
+(function(){
+var PIXEL_ID='1830544038157878';
+var CK='https://pay.cakto.com.br/';
+function wire(){
+ var qs=location.search||'';
+ var links=document.querySelectorAll('a[href^="'+CK+'"]');
+ for(var i=0;i<links.length;i++){
+  var a=links[i];
+  if(qs&&a.href.indexOf('?')<0)a.href=a.href+qs;
+  a.addEventListener('click',function(){if(window.fbq&&PIXEL_ID)fbq('track','InitiateCheckout',{value:27,currency:'BRL'});});
+ }
+}
+if(PIXEL_ID){
+ !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+ fbq('init',PIXEL_ID);fbq('track','PageView');fbq('track','ViewContent',{content_name:'NailFlow Essencial',value:27,currency:'BRL'});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',wire);else wire();
+})();
+</script>
 </head>
 <body>
 
