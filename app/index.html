@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#491d29">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="NailFlow">
+<meta name="robots" content="noindex">
+<title>NailFlow | SOS Encaixe</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+@font-face{font-family:NFDisplay;font-weight:400;font-style:normal;font-display:swap;src:url(fonts/Display-400-normal.woff) format("woff")}
+@font-face{font-family:NFDisplay;font-weight:400;font-style:italic;font-display:swap;src:url(fonts/Display-400-italic.woff) format("woff")}
+@font-face{font-family:NFBody;font-weight:400;font-style:normal;font-display:swap;src:url(fonts/Body-400-normal.woff) format("woff")}
+@font-face{font-family:NFBody;font-weight:700;font-style:normal;font-display:swap;src:url(fonts/Body-700-normal.woff) format("woff")}
+:root{--bord:#491d29;--bord2:#6b2a3c;--creme:#faf6f1;--creme2:#f1e8df;--rose:#e9c9c4;--ouro:#b8895a;--txt:#2a1219;--mut:#76606a;--ok:#2f7d57;--line:#e4d6cb;
+--serif:NFDisplay,Georgia,"Times New Roman",serif;--sans:NFBody,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--creme);color:var(--txt);font-family:var(--sans);font-size:16px;line-height:1.45}
+body{min-height:100vh;min-height:100dvh;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px}
+header.top{background:var(--bord);color:var(--creme);padding:calc(14px + env(safe-area-inset-top)) 16px 14px}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;padding:0}
+.logo{font-family:var(--serif);font-style:italic;font-size:28px;letter-spacing:.2px}
+.sub{font-size:12px;opacity:.8}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0}
+h2{font-size:26px;line-height:1.15;color:var(--bord)}
+h3{font-size:20px;color:var(--bord)}
+p{margin:.35em 0}
+.muted{color:var(--mut);font-size:14px}
+.view{display:none;padding-top:16px}
+.view.on{display:block}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
+.card.dark{background:var(--bord);color:var(--creme);border-color:var(--bord)}
+label.l{display:block;font-weight:700;font-size:14px;margin:14px 0 6px;color:var(--bord)}
+label.l:first-child{margin-top:0}
+input[type=text],input[type=number],input[type=time],textarea,select{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fffdfb;color:var(--txt);min-height:48px}
+textarea{min-height:130px;resize:vertical;line-height:1.5}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--bord2);border-color:var(--bord2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.chips.scroll{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.chips.scroll::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1.5px solid var(--line);background:#fff;color:var(--txt);border-radius:999px;padding:10px 16px;font:inherit;font-size:15px;min-height:44px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--bord);border-color:var(--bord);color:#fff}
+.row{display:flex;gap:10px}
+.row>*{flex:1;min-width:0}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;padding:14px 18px;border:0;border-radius:14px;background:var(--bord);color:#fff;font:inherit;font-weight:700;font-size:17px;cursor:pointer;text-align:center;text-decoration:none}
+.btn.sec{background:#fff;color:var(--bord);border:1.5px solid var(--bord)}
+.btn.gold{background:var(--ouro)}
+.btn.ghost{background:transparent;color:var(--bord);min-height:44px;font-size:15px;font-weight:400;text-decoration:underline}
+.btn:disabled{opacity:.5}
+.btn:active{transform:scale(.985)}
+.price-wrap{position:relative}
+.price-wrap span{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--mut);font-weight:700}
+.price-wrap input{padding-left:42px}
+.sw{display:flex;gap:10px}
+.sw button{flex:1;border:2px solid var(--line);border-radius:12px;padding:8px 6px;background:#fff;font:inherit;font-size:13px;min-height:64px;cursor:pointer}
+.sw button i{display:block;height:22px;border-radius:6px;margin-bottom:6px;border:1px solid #0002}
+.sw button[aria-pressed=true]{border-color:var(--bord);box-shadow:0 0 0 2px var(--bord) inset}
+#stage img,#stage canvas{display:block;width:100%;height:auto;border-radius:14px;background:#ddd;aspect-ratio:9/16}
+#stage{max-width:300px;margin:6px auto 14px}
+.steps{display:flex;gap:6px;margin-bottom:12px}
+.steps span{flex:1;text-align:center;font-size:12px;color:var(--mut);padding:7px 2px;border-radius:999px;background:var(--creme2)}
+.steps span.on{background:var(--bord);color:#fff}
+.steps span.done{background:var(--rose);color:var(--bord)}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:#fffdfb;border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:20}
+nav.tabs button{flex:1;border:0;background:none;padding:8px 2px 9px;font:inherit;font-size:11.5px;color:var(--mut);min-height:60px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav.tabs button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav.tabs button[aria-current=page]{color:var(--bord);font-weight:700}
+.msg{border:1px solid var(--line);border-radius:14px;margin:8px 0;background:#fff;overflow:hidden}
+.msg>button{width:100%;text-align:left;border:0;background:none;padding:14px;font:inherit;display:flex;justify-content:space-between;gap:8px;min-height:52px;cursor:pointer}
+.msg>button b{color:var(--bord)}
+.msg .body{padding:0 14px 14px;display:none}
+.msg.open .body{display:block}
+.msg.open>button{background:var(--creme2)}
+.pill{display:inline-block;font-size:11px;background:var(--rose);color:var(--bord);padding:3px 9px;border-radius:999px;margin-left:6px;vertical-align:middle}
+.day{display:flex;gap:12px;align-items:flex-start;padding:12px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.day:last-child{border-bottom:0}
+.day input{width:26px;height:26px;margin-top:2px;accent-color:var(--bord);flex:0 0 auto}
+.day b{display:block}
+.day.done b{text-decoration:line-through;color:var(--mut)}
+.day small{color:var(--mut);display:block;font-size:13.5px}
+.bar{height:10px;background:var(--creme2);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--bord);width:0;transition:width .3s}
+.res{font-family:var(--serif);font-size:44px;color:var(--bord);line-height:1}
+.note{background:#fff7e6;border:1px solid #f0d9a5;border-radius:12px;padding:12px 14px;font-size:14px}
+.toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:#2a1219;color:#fff;padding:12px 18px;border-radius:999px;opacity:0;transition:.25s;z-index:60;font-size:15px;max-width:90vw;text-align:center;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.modal{position:fixed;inset:0;background:#2a1219cc;z-index:50;display:none;align-items:flex-end;justify-content:center}
+.modal.on{display:flex}
+.modal .sheet{background:var(--creme);border-radius:22px 22px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom));width:100%;max-width:560px;max-height:92vh;overflow:auto}
+.modal.center{align-items:center;padding:14px}
+.modal.center .sheet{border-radius:22px}
+.modal img{width:100%;max-width:320px;display:block;margin:10px auto;border-radius:12px}
+details summary{cursor:pointer;font-weight:700;color:var(--bord);padding:10px 0;min-height:44px}
+input[type=range]{width:100%;accent-color:var(--bord);min-height:34px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpi{background:var(--creme2);border-radius:14px;padding:12px}
+.kpi small{display:block;color:var(--mut);font-size:12.5px}
+.kpi b{font-size:20px;color:var(--bord)}
+ul.tight{padding-left:20px;margin:6px 0}
+.hide{display:none!important}
+.banner{background:#fff7e6;border:1px solid #f0d9a5;border-radius:14px;padding:12px 14px;margin:12px 0;font-size:14.5px}
+.banner b{color:var(--bord)}
+.banner .row{margin-top:10px}
+.banner .btn{min-height:46px;font-size:15px}
+.upd{position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:70;background:var(--bord);color:#fff;border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:center;box-shadow:0 10px 30px #0006;max-width:536px;margin:0 auto}
+.upd span{flex:1;font-size:15px}
+.upd button{border:0;border-radius:10px;background:var(--ouro);color:#fff;font:inherit;font-weight:700;padding:10px 16px;min-height:44px}
+.saveimg{border:2px dashed var(--ouro);border-radius:14px;padding:12px;margin-top:10px;background:#fffaf2;font-size:14.5px}
+.modal .sheet b.big{font-size:19px;color:var(--bord);display:block;text-align:center}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><div><div class="logo">NailFlow</div><div class="sub">SOS Encaixe</div></div><div class="sub" id="hdrNote"></div></div></header>
+
+<main class="wrap">
+
+<!-- ENCAIXE -->
+<section class="view on" id="v-encaixe" aria-label="SOS Encaixe">
+  <div id="bkBanner" class="banner hide"></div>
+  <div id="instBanner" class="banner hide"></div>
+  <h2>Abriu um horário?</h2>
+  <p class="muted">Preencha, escolha uma foto do seu trabalho e o Story fica pronto.</p>
+  <div class="steps" id="steps"><span class="on" data-s="1">1 Horário</span><span data-s="2">2 Foto</span><span data-s="3">3 Story</span></div>
+
+  <div class="card" id="formCard">
+    <label class="l" for="fService">Serviço</label>
+    <div class="chips scroll" id="svcChips"></div>
+    <input type="text" id="fService" maxlength="34" autocomplete="off" placeholder="Ex.: Esmaltação em gel">
+
+    <label class="l">Dia</label>
+    <div class="chips scroll" id="dayChips"></div>
+
+    <label class="l">Horário</label>
+    <div class="chips scroll" id="timeChips"></div>
+    <div class="row" style="align-items:center"><span class="muted" style="flex:0 0 auto">outro horário:</span><input type="time" id="fTime" aria-label="Outro horário"></div>
+
+    <label class="l" for="fPrice">Preço (opcional)</label>
+    <div class="price-wrap"><span>R$</span><input type="number" inputmode="decimal" id="fPrice" min="0" step="0.5" placeholder="ex.: 45"></div>
+
+    <label class="l">Estilo do Story</label>
+    <div class="sw" id="styleSw">
+      <button type="button" data-st="bordo" aria-pressed="true"><i style="background:linear-gradient(#491d29,#6b2a3c)"></i>Bordô</button>
+      <button type="button" data-st="creme" aria-pressed="false"><i style="background:linear-gradient(#faf6f1,#e9c9c4)"></i>Creme</button>
+      <button type="button" data-st="foto" aria-pressed="false"><i style="background:linear-gradient(#b8895a,#2a1219)"></i>Foto limpa</button>
+    </div>
+
+    <div style="margin-top:18px">
+      <label class="btn" for="fPhoto" id="photoBtn" style="cursor:pointer" role="button" tabindex="0">Escolher foto e criar Story</label>
+      <input type="file" id="fPhoto" accept="image/*" class="hide">
+      <button type="button" class="btn ghost" id="noPhoto">Sem foto agora: criar só com o fundo</button>
+    </div>
+  </div>
+
+  <div id="result" class="hide">
+    <div class="card">
+      <h3>Seu Story está pronto</h3>
+      <p class="muted">Confira dia, horário e preço antes de publicar.</p>
+      <div id="stage"></div>
+      <div class="row">
+        <button class="btn" id="btnShare" type="button">Compartilhar</button>
+        <button class="btn sec" id="btnDown" type="button">Baixar</button>
+      </div>
+      <div class="saveimg"><b>Para salvar nas Fotos (iPhone):</b> toque em <b>Salvar imagem</b> e segure o dedo sobre a imagem que abrir, depois escolha "Salvar na biblioteca de fotos".
+        <button type="button" class="btn gold" id="btnManual" style="margin-top:10px">Salvar imagem (segurar na imagem)</button></div>
+      <details>
+        <summary>Ajustar foto</summary>
+        <label class="l">Zoom</label><input type="range" id="zoom" min="100" max="300" value="100">
+        <label class="l">Posição lado a lado</label><input type="range" id="posX" min="0" max="100" value="50">
+        <label class="l">Posição para cima e para baixo</label><input type="range" id="posY" min="0" max="100" value="50">
+        <button type="button" class="btn sec" id="btnChange" style="margin-top:12px">Trocar foto</button>
+      </details>
+    </div>
+
+    <div class="card dark">
+      <h3 style="color:#fff">Avise quem pediu a vaga</h3>
+      <p class="muted" style="color:#e9c9c4">Mande só para quem pediu para ser avisada. Edite como quiser.</p>
+      <textarea id="waitMsg" aria-label="Mensagem para lista de espera"></textarea>
+      <div class="row" style="margin-top:10px">
+        <button class="btn gold" id="btnCopy" type="button">Copiar mensagem</button>
+        <a class="btn sec" id="btnWa" target="_blank" rel="noopener" href="#">WhatsApp</a>
+      </div>
+      <button type="button" class="btn ghost" style="color:#fff" data-go="mensagens">Ver as outras 19 mensagens</button>
+    </div>
+    <p class="muted">Quando a vaga for preenchida, apague o Story para não criar confusão.</p>
+  </div>
+  <p class="muted" style="margin-top:18px">A foto não fica guardada no app: escolha de novo quando precisar. Você decide o que publica e para quem envia.</p>
+</section>
+
+<!-- MENSAGENS -->
+<section class="view" id="v-mensagens" aria-label="Mensagens">
+  <h2>20 mensagens prontas</h2>
+  <p class="muted">Toque numa mensagem, ajuste o texto e copie. Os campos [entre colchetes] são para você completar.</p>
+  <label class="l" for="mName">Nome da cliente (opcional)</label>
+  <input type="text" id="mName" maxlength="30" placeholder="Ex.: Bia" autocomplete="off">
+  <div class="chips scroll" id="catChips" style="margin-top:12px"></div>
+  <div id="msgList"></div>
+</section>
+
+<!-- PLANO -->
+<section class="view" id="v-plano" aria-label="Plano de 30 dias">
+  <h2>Plano de 30 dias</h2>
+  <p class="muted">Uma tarefa curta por dia, para organizar a lista de espera, as regras e a divulgação. Marque o que fizer.</p>
+  <div class="card">
+    <div class="row" style="align-items:baseline"><b id="planTxt">0 de 30</b><span class="muted" style="text-align:right" id="planNext"></span></div>
+    <div class="bar" style="margin-top:8px"><i id="planBar"></i></div>
+  </div>
+  <div id="planList"></div>
+</section>
+
+<!-- PRECO -->
+<section class="view" id="v-preco" aria-label="Calculadora de preço">
+  <h2>Calculadora de preço</h2>
+  <p class="muted">Calcule um serviço por vez. É uma simulação: o preço final é decisão sua.</p>
+  <div class="card">
+    <div class="grid2">
+      <div><label class="l" for="c_prod">Produtos por atendimento (R$)</label><input type="number" inputmode="decimal" id="c_prod" placeholder="8"></div>
+      <div><label class="l" for="c_min">Tempo do serviço (min)</label><input type="number" inputmode="numeric" id="c_min" placeholder="60"></div>
+      <div><label class="l" for="c_hora">Valor da sua hora (R$)</label><input type="number" inputmode="decimal" id="c_hora" placeholder="25"></div>
+      <div><label class="l" for="c_fixo">Custos fixos por mês (R$)</label><input type="number" inputmode="decimal" id="c_fixo" placeholder="600"></div>
+      <div><label class="l" for="c_atend">Atendimentos por mês</label><input type="number" inputmode="numeric" id="c_atend" placeholder="60"></div>
+      <div><label class="l" for="c_taxa">Taxas de pagamento (%)</label><input type="number" inputmode="decimal" id="c_taxa" placeholder="5"></div>
+      <div><label class="l" for="c_marg">Margem desejada (%)</label><input type="number" inputmode="decimal" id="c_marg" placeholder="15"></div>
+      <div><label class="l" for="c_atual">Preço que cobra hoje (R$)</label><input type="number" inputmode="decimal" id="c_atual" placeholder="35"></div>
+    </div>
+    <button class="btn sec" id="c_ex" type="button" style="margin-top:14px">Preencher com um exemplo</button>
+  </div>
+  <div class="card dark" id="c_out">
+    <span class="muted" style="color:#e9c9c4">Preço de referência</span>
+    <div class="res" id="c_price" style="color:#fff">R$ --</div>
+    <div class="grid2" style="margin-top:12px">
+      <div class="kpi"><small>Custo do atendimento</small><b id="c_cost">--</b></div>
+      <div class="kpi"><small>Cobrando hoje, sobra</small><b id="c_now">--</b></div>
+    </div>
+    <p style="font-size:14px;margin-top:12px" id="c_hint"></p>
+  </div>
+  <div class="card"><b>E o horário vago?</b>
+    <p class="muted" id="c_vazio">Preencha o preço de hoje para ver quanto um horário vago representa.</p>
+  </div>
+</section>
+
+<!-- MAIS -->
+<section class="view" id="v-mais" aria-label="Ajustes e backup">
+  <h2>Meu espaço e backup</h2>
+  <div class="card">
+    <h3>Meu espaço</h3>
+    <p class="muted">Aparece no Story e nas mensagens.</p>
+    <label class="l" for="pStudio">Nome (seu nome ou do espaço)</label><input type="text" id="pStudio" maxlength="28" placeholder="Ex.: Studio da Bia">
+    <label class="l" for="pBairro">Bairro / cidade</label><input type="text" id="pBairro" maxlength="30" placeholder="Ex.: Centro">
+    <label class="l" for="pContact">Chamada no Story</label><input type="text" id="pContact" maxlength="34" placeholder="Ex.: Chame no direct">
+  </div>
+  <div class="card">
+    <h3>Cópia de segurança</h3>
+    <div class="note"><b>Seus dados ficam só neste celular</b>, dentro do navegador. Se você limpar os dados do navegador, trocar de aparelho ou desinstalar, eles somem. Baixe uma cópia de vez em quando.</div>
+    <p class="muted" id="lastBackup"></p>
+    <button class="btn" id="btnExport" type="button">Baixar cópia (JSON)</button>
+    <label class="btn sec" for="fImport" style="margin-top:10px;cursor:pointer" role="button" tabindex="0">Restaurar uma cópia</label>
+    <input type="file" id="fImport" accept="application/json,.json" class="hide">
+    <button class="btn ghost" id="btnReset" type="button">Apagar tudo deste aparelho</button>
+  </div>
+  <div class="card" id="installCard">
+    <h3>Instalar na tela inicial</h3>
+    <button class="btn sec hide" id="btnInstall" type="button">Instalar o NailFlow</button>
+    <p class="muted" id="installTxt">No iPhone (Safari): toque em Compartilhar e depois em "Adicionar à Tela de Início". No Android (Chrome): menu de três pontos e "Instalar app" ou "Adicionar à tela inicial".</p>
+    <p class="muted" id="offlineTxt"></p>
+  </div>
+  <div class="card">
+    <h3>Ajuda</h3>
+    <p class="muted">Dúvida, problema ou reembolso (7 dias): <a href="mailto:lucas.vin2008@gmail.com">lucas.vin2008@gmail.com</a></p>
+    <p class="muted">NailFlow versão <span id="ver"></span>. O NailFlow não acessa seu WhatsApp nem envia mensagens por você. Não garante preenchimento de horários.</p>
+  </div>
+</section>
+</main>
+
+<nav class="tabs" aria-label="Menu principal">
+  <button data-tab="encaixe" aria-current="page"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Encaixe</button>
+  <button data-tab="mensagens"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>Mensagens</button>
+  <button data-tab="plano"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l3 3 5-6"/></svg>Plano</button>
+  <button data-tab="preco"><svg viewBox="0 0 24 24"><path d="M12 3v18M16 7c-1-1.5-8-2-8 1.500 0 4 8 2 8 6 0 3.500-7 3-8 1"/></svg>Preço</button>
+  <button data-tab="mais"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>Mais</button>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="mWarn" role="dialog" aria-modal="true" aria-labelledby="wTitle">
+  <div class="sheet">
+    <h2 id="wTitle">Antes de começar</h2>
+    <p><b>Seus dados ficam só neste celular.</b> Seu espaço, o plano e a calculadora ficam guardados no navegador. Se você limpar os dados dele, trocar de aparelho ou desinstalar o app, tudo some.</p>
+    <p>Por isso, de vez em quando, baixe uma cópia em <b>Mais &rarr; Baixar cópia</b>. A foto do Story não fica guardada: você escolhe a cada vez.</p>
+    <button class="btn" id="wOk" type="button">Entendi, vamos começar</button>
+    <button class="btn ghost" id="wBk" type="button">Baixar uma cópia agora</button>
+  </div>
+</div>
+
+<div class="modal center" id="mImg"><div class="sheet"><b class="big">Segure o dedo na imagem e escolha "Salvar na biblioteca de fotos" (iPhone) ou "Baixar imagem" (Android).</b><img id="imgManual" alt="Story gerado"><button class="btn" id="imgClose" type="button">Fechar</button></div></div>
+
+<script>
+(function(){
+"use strict";
+var VERSION="1.1.0",KEY="nailflow.v1";
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+
+/* ---------- estado ---------- */
+var S=load();
+function def(){return {profile:{studio:"",bairro:"",contact:"Chame no direct"},vaga:{service:"Manicure",day:"Hoje",time:"15h",price:"",style:"bordo"},plan:{},calc:{},name:"",warned:false,lastBackup:0,firstUse:0,installDismissed:0,bkSnooze:0}}
+function load(){try{var o=JSON.parse(localStorage.getItem(KEY)||"null");var d=def();if(o&&typeof o==="object"){for(var k in d){if(o[k]!==undefined){d[k]=(typeof d[k]==="object"&&d[k]&&!Array.isArray(d[k]))?Object.assign(d[k],o[k]):o[k]}}}return d}catch(e){return def()}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("Não consegui salvar neste navegador.")}}
+function toast(t){var el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(function(){el.classList.remove("on")},2600)}
+
+/* ---------- navegação ---------- */
+function go(tab){$$(".view").forEach(function(v){v.classList.toggle("on",v.id==="v-"+tab)});$$("nav.tabs button").forEach(function(b){if(b.dataset.tab===tab)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});window.scrollTo(0,0);if(tab==="plano")renderPlan();if(tab==="mais")fillProfile();if(tab==="mensagens")renderMsgs()}
+$$("nav.tabs button").forEach(function(b){b.addEventListener("click",function(){go(b.dataset.tab)})});
+document.addEventListener("click",function(e){var g=e.target.closest("[data-go]");if(g){go(g.dataset.go)}});
+
+/* ---------- ENCAIXE: formulário ---------- */
+var SERVICES=["Manicure","Pedicure","Esmaltação em gel","Alongamento","Manutenção","Nail art","Mão e pé"];
+var HOURS=[9,10,11,12,13,14,15,16,17,18,19];
+var WD=["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];
+function mkChip(txt,pressed,fn){var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=txt;b.setAttribute("aria-pressed",pressed?"true":"false");b.addEventListener("click",fn);return b}
+function renderChips(){
+  var sc=$("#svcChips");sc.innerHTML="";SERVICES.forEach(function(s){sc.appendChild(mkChip(s,S.vaga.service===s,function(){S.vaga.service=s;$("#fService").value=s;save();renderChips()}))});
+  var dc=$("#dayChips");dc.innerHTML="";var days=["Hoje","Amanhã"],d=new Date();
+  for(var i=2;i<=6;i++){var x=new Date(d.getTime()+i*864e5);days.push(WD[x.getDay()]+" "+("0"+x.getDate()).slice(-2)+"/"+("0"+(x.getMonth()+1)).slice(-2))}
+  days.forEach(function(s){dc.appendChild(mkChip(s,S.vaga.day===s,function(){S.vaga.day=s;save();renderChips()}))});
+  var tc=$("#timeChips");tc.innerHTML="";HOURS.forEach(function(h){var s=h+"h";tc.appendChild(mkChip(s,S.vaga.time===s,function(){S.vaga.time=s;$("#fTime").value="";save();renderChips()}))});
+}
+$("#fService").addEventListener("input",function(){S.vaga.service=this.value;save();renderChips()});
+$("#fTime").addEventListener("input",function(){if(!this.value)return;var p=this.value.split(":");S.vaga.time=(+p[0])+"h"+(p[1]==="00"?"":p[1]);save();renderChips()});
+$("#fPrice").addEventListener("input",function(){S.vaga.price=this.value;save()});
+$$("#styleSw button").forEach(function(b){b.addEventListener("click",function(){S.vaga.style=b.dataset.st;save();paintStyle();if(photo!==undefined&&!$("#result").classList.contains("hide"))draw()})});
+function paintStyle(){$$("#styleSw button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.st===S.vaga.style?"true":"false")})}
+function setStep(n){$$("#steps span").forEach(function(s){var k=+s.dataset.s;s.className=k<n?"done":(k===n?"on":"")})}
+
+/* ---------- ENCAIXE: foto e canvas ---------- */
+var photo=null,view={z:1,x:.5,y:.5},cv=document.createElement("canvas");cv.width=1080;cv.height=1920;
+var fontsReady=null;
+function ensureFonts(){if(!fontsReady){fontsReady=Promise.all([document.fonts.load('italic 100px NFDisplay'),document.fonts.load('100px NFDisplay'),document.fonts.load('700 40px NFBody'),document.fonts.load('400 40px NFBody')]).catch(function(){})}return fontsReady}
+function loadImg(file){return new Promise(function(res,rej){
+  if(window.createImageBitmap){createImageBitmap(file,{imageOrientation:"from-image"}).then(res,function(){viaImg()})}else viaImg();
+  function viaImg(){var u=URL.createObjectURL(file),im=new Image();im.onload=function(){res(im)};im.onerror=function(){rej(new Error("img"))};im.src=u}
+})}
+$("#fPhoto").addEventListener("change",function(){var f=this.files&&this.files[0];if(!f)return;setStep(2);loadImg(f).then(function(img){photo=img;view={z:1,x:.5,y:.5};$("#zoom").value=100;$("#posX").value=50;$("#posY").value=50;makeStory()}).catch(function(){toast("Não consegui abrir essa foto. Tente outra.")});this.value=""});
+$("#photoBtn").addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();$("#fPhoto").click()}});
+$("#noPhoto").addEventListener("click",function(){photo=null;makeStory()});
+$("#btnChange").addEventListener("click",function(){$("#fPhoto").click()});
+["zoom","posX","posY"].forEach(function(id){$("#"+id).addEventListener("input",function(){view.z=$("#zoom").value/100;view.x=$("#posX").value/100;view.y=$("#posY").value/100;draw()})});
+
+function getData(){var v=S.vaga,p=S.profile;return {service:(v.service||"").trim(),day:v.day||"Hoje",time:v.time||"",price:v.price===""||v.price==null?"":fmtMoney(+v.price),studio:(p.studio||"").trim(),bairro:(p.bairro||"").trim(),contact:(p.contact||"").trim()}}
+function fmtMoney(n){if(!isFinite(n))return"";return "R$ "+(Math.round(n*100)%100===0?String(Math.round(n)):n.toFixed(2).replace(".",","))}
+
+function makeStory(){
+  if(!S.vaga.service||!S.vaga.service.trim()){toast("Escolha ou escreva o serviço.");setStep(1);return}
+  ensureFonts().then(function(){
+    draw();
+    $("#result").classList.remove("hide");setStep(3);
+    $("#waitMsg").value=fillMsg(MSGS[0].t,true);updateWa();
+    setTimeout(function(){$("#result").scrollIntoView({behavior:"smooth",block:"start"})},60);
+    window.__nfReady=Date.now();
+  });
+}
+function draw(){
+  var c=cv.getContext("2d"),W=1080,H=1920,d=getData(),st=S.vaga.style;
+  c.clearRect(0,0,W,H);
+  if(st==="creme"){drawCreme(c,W,H,d)}else{drawFull(c,W,H,d,st)}
+  var stage=$("#stage");if(!stage.firstChild||stage.firstChild!==cv){stage.innerHTML="";stage.appendChild(cv)}
+  cv.style.width="100%";cv.style.height="auto";
+  prepBlob();
+}
+function cover(c,img,x,y,w,h){
+  var iw=img.width,ih=img.height,s=Math.max(w/iw,h/ih)*view.z,dw=iw*s,dh=ih*s;
+  var ox=x-(dw-w)*view.x,oy=y-(dh-h)*view.y;
+  c.save();c.beginPath();c.rect(x,y,w,h);c.clip();c.drawImage(img,ox,oy,dw,dh);c.restore();
+}
+function bgPlain(c,W,H){var g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,"#6b2a3c");g.addColorStop(1,"#2a1219");c.fillStyle=g;c.fillRect(0,0,W,H);
+  c.globalAlpha=.10;c.fillStyle="#e9c9c4";c.beginPath();c.arc(900,420,420,0,7);c.fill();c.beginPath();c.arc(120,1280,300,0,7);c.fill();c.globalAlpha=1}
+function wrap(c,text,maxW){var words=String(text).split(/\s+/),lines=[],cur="";words.forEach(function(w){var t=cur?cur+" "+w:w;if(c.measureText(t).width>maxW&&cur){lines.push(cur);cur=w}else cur=t});if(cur)lines.push(cur);return lines}
+function fit(c,text,font,size,maxW,min){var s=size;do{c.font=font.replace("{s}",s);if(c.measureText(text).width<=maxW)break;s-=4}while(s>min);return s}
+function pill(c,x,y,text,bg,fg,font,padX,h,align){c.font=font;var w=c.measureText(text).width+padX*2;if(align==="center")x=x-w/2;c.fillStyle=bg;rr(c,x,y,w,h,h/2);c.fill();c.fillStyle=fg;c.textBaseline="middle";c.textAlign="left";c.fillText(text,x+padX,y+h/2+2);return w}
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function whenText(d){return d.day+" · "+d.time}
+function drawFull(c,W,H,d,st){
+  if(photo){cover(c,photo,0,0,W,H)}else bgPlain(c,W,H);
+  var clean=(st==="foto");
+  var g=c.createLinearGradient(0,H*(clean?.62:.38),0,H);g.addColorStop(0,"rgba(42,18,25,0)");g.addColorStop(clean?.55:.45,"rgba(42,18,25,"+(clean?.55:.72)+")");g.addColorStop(1,"rgba(42,18,25,"+(clean?.92:.96)+")");c.fillStyle=g;c.fillRect(0,H*(clean?.62:.38),W,H*(clean?.38:.62));
+  var g2=c.createLinearGradient(0,0,0,520);g2.addColorStop(0,"rgba(42,18,25,"+(clean?.35:.6)+")");g2.addColorStop(1,"rgba(42,18,25,0)");c.fillStyle=g2;c.fillRect(0,0,W,520);
+  c.textBaseline="middle";
+  pill(c,80,270,"HORÁRIO LIVRE","#faf6f1","#491d29","700 42px NFBody, sans-serif",40,80,"left");
+  var y=clean?1330:1180;c.textAlign="left";c.fillStyle="#faf6f1";c.textBaseline="alphabetic";
+  if(!clean){var s1=fit(c,"Abriu um horário","italic {s}px NFDisplay, Georgia, serif",150,W-160,90);c.font="italic "+s1+"px NFDisplay, Georgia, serif";c.fillText("Abriu um horário",80,y);y+=40}
+  else{y+=0}
+  var s2=fit(c,whenText(d),"700 {s}px NFBody, sans-serif",clean?86:92,W-160,52);c.font="700 "+s2+"px NFBody, sans-serif";c.fillStyle="#f0d3a8";y+=s2+10;c.fillText(whenText(d),80,y);
+  c.fillStyle="#faf6f1";var line=d.service+(d.price?"  ·  "+d.price:"");var s3=fit(c,line,"400 {s}px NFBody, sans-serif",54,W-160,34);c.font="400 "+s3+"px NFBody, sans-serif";y+=s3+26;c.fillText(line,80,y);
+  if(d.bairro){c.globalAlpha=.85;c.font="400 38px NFBody, sans-serif";y+=58;c.fillText(d.bairro,80,y);c.globalAlpha=1}
+  var by=Math.max(y+44,1480);if(by>1560)by=1560;
+  var cw=pill(c,80,by,d.contact||"Chame no direct","#faf6f1","#491d29","700 46px NFBody, sans-serif",44,96,"left");
+  if(d.studio){c.textAlign="left";c.textBaseline="middle";c.fillStyle="#faf6f1";c.font="italic 44px NFDisplay, Georgia, serif";var sx=80+cw+34;var avail=W-80-sx;if(avail>200){var ss=fit(c,d.studio,"italic {s}px NFDisplay, Georgia, serif",44,avail,28);c.font="italic "+ss+"px NFDisplay, Georgia, serif";c.fillText(d.studio,sx,by+48)}}
+}
+function drawCreme(c,W,H,d){
+  c.fillStyle="#faf6f1";c.fillRect(0,0,W,H);
+  c.fillStyle="#e9c9c4";c.globalAlpha=.5;c.beginPath();c.arc(980,300,380,0,7);c.fill();c.globalAlpha=1;
+  var px=80,py=250,pw=W-160,ph=1010;
+  c.save();rr(c,px,py,pw,ph,44);c.clip();if(photo){cover(c,photo,px,py,pw,ph)}else{bgPlain(c,W,H)}c.restore();
+  c.textBaseline="middle";pill(c,px+30,py+30,"HORÁRIO LIVRE","#491d29","#faf6f1","700 38px NFBody, sans-serif",34,72,"left");
+  var y=py+ph+130;c.textBaseline="alphabetic";c.textAlign="left";c.fillStyle="#491d29";
+  var s1=fit(c,"Abriu um horário","italic {s}px NFDisplay, Georgia, serif",118,W-160,80);c.font="italic "+s1+"px NFDisplay, Georgia, serif";c.fillText("Abriu um horário",80,y);
+  var s2=fit(c,whenText(d),"700 {s}px NFBody, sans-serif",74,W-160,44);c.font="700 "+s2+"px NFBody, sans-serif";c.fillStyle="#8a5b36";y+=s2+22;c.fillText(whenText(d),80,y);
+  c.fillStyle="#2a1219";var line=d.service+(d.price?"  ·  "+d.price:"");var s3=fit(c,line,"400 {s}px NFBody, sans-serif",46,W-160,30);c.font="400 "+s3+"px NFBody, sans-serif";y+=s3+22;c.fillText(line,80,y);
+  var by=Math.max(y+70,1600);var cw=pill(c,80,by,d.contact||"Chame no direct","#491d29","#faf6f1","700 44px NFBody, sans-serif",42,92,"left");
+  c.textBaseline="middle";c.fillStyle="#491d29";if(d.studio){var avail=W-80-(80+cw+30);if(avail>200){var ss=fit(c,d.studio,"italic {s}px NFDisplay, Georgia, serif",42,avail,26);c.font="italic "+ss+"px NFDisplay, Georgia, serif";c.fillText(d.studio,80+cw+30,by+46)}}
+}
+var cache={blob:null,file:null,url:null,busy:false,tick:0};
+function fileName(){return "story-vaga-"+(S.vaga.time||"horario").replace(/[^0-9a-z]/gi,"")+".png"}
+function prepBlob(){
+  /* gera o PNG logo depois de desenhar, para o Compartilhar ser chamado direto no toque (iOS exige) */
+  var my=++cache.tick;cache.blob=null;cache.file=null;
+  clearTimeout(prepBlob.t);
+  prepBlob.t=setTimeout(function(){cv.toBlob(function(b){if(my!==cache.tick||!b)return;if(cache.url)URL.revokeObjectURL(cache.url);cache.blob=b;cache.url=URL.createObjectURL(b);try{cache.file=new File([b],fileName(),{type:"image/png"})}catch(e){cache.file=null}},"image/png")},180);
+}
+function withBlob(fn){if(cache.blob){fn(cache.blob);return}toast("Preparando a imagem...");var n=0,t=setInterval(function(){n++;if(cache.blob){clearInterval(t);fn(cache.blob)}else if(n>40){clearInterval(t);toast("Não consegui gerar a imagem. Tente de novo.")}},150)}
+$("#btnShare").addEventListener("click",function(){
+  var f=cache.file,b=cache.blob;
+  if(!f||!b){toast("Quase pronto. Toque em Compartilhar de novo em 1 segundo.");return}
+  if(navigator.share&&navigator.canShare&&navigator.canShare({files:[f]})){
+    navigator.share({files:[f]}).catch(function(e){
+      if(e&&e.name==="AbortError")return;
+      toast("Não consegui abrir o compartilhar. Toque em Salvar imagem ou em Baixar.");
+      if(!isIOS())download(b);
+    });
+  }else{
+    if(isIOS()){openManual();toast("Segure a imagem para salvar.")}else{download(b);toast("Seu navegador não compartilha direto. Baixei a imagem.")}
+  }
+});
+function isIOS(){return /iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)}
+$("#btnDown").addEventListener("click",function(){if(isIOS()){openManual();return}withBlob(function(b){download(b);toast("Imagem baixada. Procure na galeria ou em Downloads.")})});
+function download(b){var u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=fileName();document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000)}
+function openManual(){withBlob(function(b){$("#imgManual").src=cache.url;$("#mImg").classList.add("on")})}
+$("#btnManual").addEventListener("click",openManual);
+$("#imgClose").addEventListener("click",function(){$("#mImg").classList.remove("on")});
+
+/* ---------- mensagens ---------- */
+var CATS=["Vaga aberta","Lista de espera","Cancelamento","Sinal","Atraso e falta","Depois do atendimento"];
+var MSGS=[
+{c:0,n:"Aviso de vaga (lista de espera)",t:"Oi, {nome}! Abriu um horário {dia} às {hora} para {servico}{preco}. Você tinha pedido para ser avisada se surgisse vaga. Ainda tem interesse? Se sim, me responde aqui que eu reservo para você."},
+{c:0,n:"Aviso curto de vaga",t:"Oi, {nome}! Abriu um horário {dia} às {hora}. Quer que eu reserve para você?"},
+{c:0,n:"Para quem sumiu um tempo",t:"Oi, {nome}, tudo bem? Faz um tempinho que não te vejo por aqui. Abriu um horário {dia} às {hora} e lembrei de você. Quer aproveitar?"},
+{c:0,n:"Dois horários para escolher",t:"Oi, {nome}! Tenho dois horários livres: {dia} às {hora} ou [outro dia e horário]. Qual fica melhor para você?"},
+{c:0,n:"Resposta a quem viu o Story",t:"Oi, {nome}! Vi que você respondeu ao meu Story. O horário de {dia} às {hora} ainda está livre. Quer que eu reserve?"},
+{c:1,n:"Convite para a lista de espera",t:"Oi, {nome}! Estou montando uma lista de espera para quando abrirem horários de última hora. Quer entrar? Quando surgir uma vaga, eu te aviso por aqui. Se não quiser receber esses avisos, é só me falar."},
+{c:1,n:"Ver se ela continua na lista",t:"Oi, {nome}! Você continua querendo ser avisada quando abrir horário? Se preferir sair da lista, sem problema nenhum."},
+{c:1,n:"Descobrir turno e dias",t:"Para eu te avisar na hora certa: você prefere manhã, tarde ou noite? E quais dias costumam funcionar para você?"},
+{c:2,n:"Confirmar na véspera",t:"Oi, {nome}! Passando para confirmar seu horário {dia} às {hora} ({servico}). Posso confirmar? Se precisar remarcar, me avise com antecedência para eu oferecer o horário a outra pessoa."},
+{c:2,n:"Confirmar no dia",t:"Bom dia, {nome}! Hoje é o seu dia, às {hora}. Te espero {bairro}. Qualquer imprevisto, é só me avisar."},
+{c:2,n:"Ela avisou que vai desmarcar",t:"Tudo bem, {nome}, obrigada por avisar! Quer já escolher outra data? Tenho [dia e horário] e [dia e horário] livres."},
+{c:2,n:"Desmarcou em cima da hora",t:"Entendo, {nome}. Como foi em cima da hora, não consegui encaixar outra pessoa nesse horário. Para os próximos, peço aviso com [24 horas] de antecedência. Quer reagendar?"},
+{c:3,n:"Pedir o sinal",t:"Para reservar seu horário {dia} às {hora}, trabalho com sinal de [valor], que é descontado do total no dia. Posso te passar a chave Pix?"},
+{c:3,n:"Sinal recebido",t:"Recebi o sinal, {nome}, obrigada! Seu horário está reservado: {dia} às {hora}. Qualquer mudança, me avise com [24 horas] de antecedência."},
+{c:3,n:"Regra de remarcação",t:"Combinado assim: remarcação com [24 horas] de antecedência não perde o sinal. Depois disso, o sinal cobre o horário que ficou reservado. Tudo certo para você?"},
+{c:4,n:"Atraso da cliente",t:"Oi, {nome}! Seu horário está reservado aqui. Em quanto tempo você consegue chegar? Se passar de [15 minutos], talvez eu precise ajustar o atendimento."},
+{c:4,n:"Não apareceu",t:"Oi, {nome}, tudo bem? Seu horário era hoje às {hora} e não te vi. Aconteceu alguma coisa? Se quiser, remarco com você."},
+{c:5,n:"Agradecer e pedir autorização de foto",t:"Foi um prazer te atender, {nome}! Se você gostou do resultado, posso postar uma foto? Só publico com a sua autorização."},
+{c:5,n:"Lembrar da manutenção",t:"Oi, {nome}! Já está chegando a hora da manutenção. Quer que eu veja um horário para {dia}?"},
+{c:5,n:"Pedir indicação",t:"{nome}, se alguma amiga quiser agendar comigo, pode passar meu contato. Vou ficar feliz em atender!"}
+];
+var curCat=0;
+function fillMsg(t,forVaga){
+  var d=getData(),nome=(S.name||"").trim()||"[nome]";
+  var map={nome:nome,servico:(d.service||"[serviço]").toLowerCase(),dia:(d.day||"[dia]").toLowerCase(),hora:d.time||"[horário]",preco:d.price?" por "+d.price:"",bairro:d.bairro?"em "+d.bairro:"[endereço]",studio:d.studio||"[seu nome]"};
+  if(!forVaga&&!d.time)map.hora="[horário]";
+  return t.replace(/\{(\w+)\}/g,function(_,k){return map[k]!==undefined?map[k]:""});
+}
+function renderMsgs(){
+  var cc=$("#catChips");cc.innerHTML="";
+  CATS.forEach(function(n,i){cc.appendChild(mkChip(n,i===curCat,function(){curCat=i;renderMsgs()}))});
+  var L=$("#msgList");L.innerHTML="";
+  MSGS.forEach(function(m,i){if(m.c!==curCat)return;
+    var el=document.createElement("div");el.className="msg";
+    el.innerHTML='<button type="button" aria-expanded="false"><b>'+m.n+'</b><span aria-hidden="true">+</span></button><div class="body"><textarea aria-label="'+m.n+'"></textarea><div class="row" style="margin-top:10px"><button class="btn" type="button" data-copy>Copiar</button><a class="btn sec" target="_blank" rel="noopener" data-wa href="#">WhatsApp</a></div></div>';
+    var ta=$("textarea",el),btn=$("button",el);
+    btn.addEventListener("click",function(){var o=el.classList.toggle("open");btn.setAttribute("aria-expanded",o);if(o){ta.value=fillMsg(m.t);ta.style.height="auto";ta.style.height=Math.max(130,ta.scrollHeight+4)+"px";wa()}});
+    function wa(){$("[data-wa]",el).href="https://wa.me/?text="+encodeURIComponent(ta.value)}
+    ta.addEventListener("input",wa);
+    $("[data-copy]",el).addEventListener("click",function(){copy(ta.value)});
+    L.appendChild(el);
+  });
+}
+$("#mName").addEventListener("input",function(){S.name=this.value;save()});
+function copy(txt){
+  function fb(){var t=document.createElement("textarea");t.value=txt;t.style.position="fixed";t.style.opacity="0";document.body.appendChild(t);t.select();try{document.execCommand("copy");toast("Mensagem copiada")}catch(e){toast("Não consegui copiar. Segure o texto e escolha Copiar.")}t.remove()}
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(function(){toast("Mensagem copiada")},fb)}else fb();
+}
+$("#btnCopy").addEventListener("click",function(){copy($("#waitMsg").value)});
+$("#waitMsg").addEventListener("input",updateWa);
+function updateWa(){$("#btnWa").href="https://wa.me/?text="+encodeURIComponent($("#waitMsg").value)}
+
+/* ---------- plano ---------- */
+var PLAN=[
+["Preencha seu espaço","Abra Mais e coloque seu nome, bairro e a chamada que aparece no Story."],
+["Escolha 3 fotos boas","Fotos suas, com luz natural e unha em foco. Deixe-as numa pasta fácil de achar."],
+["Liste quem pede encaixe","Anote 10 clientes que já pediram para ser avisadas ou que costumam aceitar horário de última hora."],
+["Convide para a lista de espera","Use a mensagem Convite para a lista de espera com quem anotou ontem. Só envie a quem tem abertura com você."],
+["Defina sua regra de cancelamento","Escreva em uma frase: prazo para avisar e como funciona o sinal, se você usar."],
+["Deixe a regra à vista","Fixe a regra num destaque do Instagram ou na descrição do WhatsApp comercial."],
+["Revise o preço de 1 serviço","Use a calculadora para o serviço que você mais faz e compare com o que cobra hoje."],
+["Mostre sua agenda da semana","Poste um Story com os dias em que você ainda tem horário. Use o estilo Creme do app."],
+["Confirme os horários de amanhã","Mande a mensagem de confirmação na véspera para todas as clientes do dia seguinte."],
+["Responda o que está pendente","Separe 15 minutos e responda 5 conversas paradas, sem pressionar ninguém."],
+["Mostre um bastidor","Um Story curto do seu espaço ou do processo de uma unha. Sem texto longo."],
+["Revise o preço de um 2º serviço","Repita a calculadora para outro serviço e anote o resultado."],
+["Chame quem sumiu","Mande a mensagem Para quem sumiu um tempo para 3 clientes que não voltam há mais de 30 dias."],
+["Peça autorização de foto","Peça para uma cliente satisfeita autorizar a publicação do trabalho dela. Só poste com o ok."],
+["Balanço da semana 2","Anote quantos horários abriram e quantos você conseguiu preencher. Sem julgamento, é só dado."],
+["Poste um trabalho com calma","Uma foto boa, legenda curta, dia e horário livres. Use o app para criar o Story."],
+["Pergunte turno e dias","Mande Descobrir turno e dias para 5 clientes da lista de espera."],
+["Prepare sua mensagem de sinal","Copie Pedir o sinal e adapte valor e chave Pix ao seu jeito."],
+["Combine a regra de remarcação","Use Regra de remarcação em novos agendamentos, com educação e clareza."],
+["Agradeça 3 clientes","Mande Agradecer e pedir autorização de foto a quem atendeu esta semana."],
+["Ofereça manutenção","Veja quem está perto da manutenção e use Lembrar da manutenção."],
+["Revisão de preço geral","Reveja o preço dos seus 3 serviços principais. Mude só o que fizer sentido para você."],
+["Atualize a lista de espera","Use Ver se ela continua na lista. Quem quiser sair, sai."],
+["Estude seus horários vazios","Olhe o último mês: em quais dias e horas costumam abrir vagas? Anote."],
+["Crie um Story para o horário mais difícil","Escolha o horário que mais fica vago e monte o Story dele."],
+["Peça uma indicação","Use Pedir indicação com 3 clientes com quem você tem boa relação."],
+["Faça uma cópia dos dados","Abra Mais e baixe a cópia (JSON). Guarde no e-mail ou na nuvem."],
+["Repita o que funcionou","Releia suas anotações. O que você repetiria? O que cortaria?"],
+["Planeje o próximo mês","Escolha 3 tarefas que você quer manter toda semana."],
+["Balanço final","Anote o que mudou na sua rotina em 30 dias e o que ainda falta ajustar."]
+];
+var WEEKS=["Semana 1: organizar a base","Semana 2: aparecer","Semana 3: fidelizar","Semana 4: ajustar e manter"];
+function renderPlan(){
+  var L=$("#planList");L.innerHTML="";var done=0,next=-1;
+  PLAN.forEach(function(p,i){if(S.plan[i])done++;else if(next<0)next=i});
+  var wk=[[0,7],[7,14],[14,21],[21,30]];
+  wk.forEach(function(w,wi){
+    var card=document.createElement("div");card.className="card";card.innerHTML="<h3>"+WEEKS[wi]+"</h3>";
+    for(var i=w[0];i<w[1];i++){(function(i){
+      var p=PLAN[i],row=document.createElement("label");row.className="day"+(S.plan[i]?" done":"");
+      row.innerHTML='<input type="checkbox" '+(S.plan[i]?"checked":"")+'><span><b>Dia '+(i+1)+': '+p[0]+'</b><small>'+p[1]+'</small></span>';
+      $("input",row).addEventListener("change",function(){if(this.checked)S.plan[i]=1;else delete S.plan[i];save();renderPlan()});
+      card.appendChild(row)})(i)}
+    L.appendChild(card);
+  });
+  $("#planTxt").textContent=done+" de 30 feitos";$("#planBar").style.width=(done/30*100)+"%";
+  $("#planNext").textContent=next<0?"Plano concluído":"Próximo: dia "+(next+1);
+}
+
+/* ---------- calculadora ---------- */
+var CF=["prod","min","hora","fixo","atend","taxa","marg","atual"];
+function num(id){var v=$("#c_"+id).value;return v===""?NaN:parseFloat(String(v).replace(",","."))}
+function brl(n){return "R$ "+n.toFixed(2).replace(".",",")}
+function calc(){
+  var prod=num("prod")||0,min=num("min")||0,hora=num("hora")||0,fixo=num("fixo")||0,atend=num("atend")||0,taxa=(num("taxa")||0)/100,marg=(num("marg")||0)/100,atual=num("atual");
+  CF.forEach(function(k){var v=$("#c_"+k).value;if(v==="")delete S.calc[k];else S.calc[k]=v});save();
+  var cost=prod+hora*(min/60)+(atend>0?fixo/atend:0);
+  var ok=cost>0&&taxa+marg<.95;
+  $("#c_cost").textContent=ok||cost>0?brl(cost):"--";
+  if(!ok){$("#c_price").textContent="R$ --";$("#c_hint").textContent=cost>0?"Taxas e margem somadas estão altas demais.":"Preencha pelo menos produtos, tempo e valor da hora.";$("#c_now").textContent="--";}
+  else{var price=cost/(1-taxa-marg);$("#c_price").textContent=brl(price);
+    $("#c_hint").textContent="Custo + taxas + margem de "+Math.round(marg*100)+"% sobre o preço. É uma referência para você decidir, não uma regra.";
+    if(isFinite(atual)&&atual>0){var left=atual*(1-taxa)-cost;$("#c_now").textContent=brl(left)}else $("#c_now").textContent="--"}
+  if(isFinite(atual)&&atual>0){$("#c_vazio").textContent="Um horário vago de "+brl(atual)+" por mês, se acontecer 4 vezes, são "+brl(atual*4)+" que deixaram de entrar. Isto é só uma conta, não uma previsão do que você vai conseguir preencher."}
+  else $("#c_vazio").textContent="Preencha o preço de hoje para ver quanto um horário vago representa."
+}
+CF.forEach(function(k){$("#c_"+k).addEventListener("input",calc)});
+$("#c_ex").addEventListener("click",function(){var ex={prod:8,min:60,hora:25,fixo:600,atend:60,taxa:5,marg:15,atual:50};CF.forEach(function(k){$("#c_"+k).value=ex[k]});calc()});
+function loadCalc(){CF.forEach(function(k){if(S.calc[k]!==undefined)$("#c_"+k).value=S.calc[k]});calc()}
+
+/* ---------- perfil e backup ---------- */
+function fillProfile(){$("#pStudio").value=S.profile.studio;$("#pBairro").value=S.profile.bairro;$("#pContact").value=S.profile.contact;lastBk()}
+[["pStudio","studio"],["pBairro","bairro"],["pContact","contact"]].forEach(function(a){$("#"+a[0]).addEventListener("input",function(){S.profile[a[1]]=this.value;save();if(!$("#result").classList.contains("hide"))draw()})});
+function lastBk(){$("#lastBackup").textContent=S.lastBackup?"Última cópia: "+new Date(S.lastBackup).toLocaleString("pt-BR"):"Você ainda não baixou nenhuma cópia."}
+function exportJson(){
+  var data=JSON.stringify({app:"nailflow",version:VERSION,exportedAt:new Date().toISOString(),data:S},null,1);
+  S.lastBackup=Date.now();save();lastBk();
+  var f=new File([data],"nailflow-copia-"+new Date().toISOString().slice(0,10)+".json",{type:"application/json"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove();toast("Cópia baixada. Guarde em um lugar seguro.");
+}
+$("#btnExport").addEventListener("click",exportJson);
+$("#fImport").addEventListener("change",function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);if(o.app!=="nailflow"||!o.data)throw 0;S=Object.assign(def(),o.data);save();init();toast("Cópia restaurada.")}catch(e){toast("Esse arquivo não parece ser uma cópia do NailFlow.")}};r.readAsText(f);this.value=""});
+$("#fImport").previousElementSibling.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();$("#fImport").click()}});
+$("#btnReset").addEventListener("click",function(){if(confirm("Apagar todos os dados do NailFlow neste aparelho? Baixe uma cópia antes se quiser guardar.")){localStorage.removeItem(KEY);S=def();init();toast("Dados apagados.")}});
+$("#wOk").addEventListener("click",function(){S.warned=true;save();$("#mWarn").classList.remove("on")});
+$("#wBk").addEventListener("click",function(){exportJson();S.warned=true;save();$("#mWarn").classList.remove("on")});
+
+/* ---------- instalação e offline ---------- */
+var dip=null;window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();dip=e;$("#btnInstall").classList.remove("hide")});
+$("#btnInstall").addEventListener("click",function(){if(dip){dip.prompt();dip=null;this.classList.add("hide")}});
+function showUpd(w){if($("#updBar"))return;var d=document.createElement("div");d.className="upd";d.id="updBar";d.setAttribute("role","status");d.innerHTML='<span>Nova versão do NailFlow disponível.</span><button type="button">Atualizar</button>';d.querySelector("button").addEventListener("click",function(){this.textContent="Atualizando...";if(w)w.postMessage("skip");else location.reload()});document.body.appendChild(d)}
+if("serviceWorker" in navigator){
+  var reloading=false;navigator.serviceWorker.addEventListener("controllerchange",function(){if(reloading)return;reloading=true;location.reload()});
+  navigator.serviceWorker.register("sw.js").then(function(reg){
+    $("#offlineTxt").textContent="Funciona sem internet depois da primeira abertura.";
+    if(reg.waiting&&navigator.serviceWorker.controller)showUpd(reg.waiting);
+    reg.addEventListener("updatefound",function(){var nw=reg.installing;if(!nw)return;nw.addEventListener("statechange",function(){if(nw.state==="installed"&&navigator.serviceWorker.controller)showUpd(nw)})});
+    try{reg.update()}catch(e){}
+  }).catch(function(){});
+}
+function standalone(){return window.matchMedia&&matchMedia("(display-mode: standalone)").matches||navigator.standalone===true}
+function banners(){
+  var ib=$("#instBanner"),bb=$("#bkBanner"),now=Date.now();
+  if(!S.firstUse){S.firstUse=now;save()}
+  if(!standalone()&&!S.installDismissed){
+    ib.innerHTML=isIOS()?'<b>Instale na tela inicial para não perder seus dados.</b> No Safari: toque no botão Compartilhar (quadrado com seta) e depois em "Adicionar à Tela de Início". Se você só usa no navegador, o iPhone pode apagar os dados do site depois de uns dias sem abrir.':'<b>Instale na tela inicial.</b> No Chrome: menu de três pontos e "Instalar app" ou "Adicionar à tela inicial". Assim abre como um app e seus dados ficam mais protegidos.';
+    ib.innerHTML+='<div class="row"><button type="button" class="btn sec" id="instOk">Entendi</button></div>';ib.classList.remove("hide");
+    $("#instOk").addEventListener("click",function(){S.installDismissed=1;save();ib.classList.add("hide")});
+  }else ib.classList.add("hide");
+  var ref=S.lastBackup||S.firstUse,days=Math.floor((now-ref)/864e5);
+  if(days>=7&&!(S.bkSnooze&&now-S.bkSnooze<3*864e5)){
+    bb.innerHTML='<b>Faz '+days+' dias sem cópia de segurança.</b> Seus dados ficam só neste celular. Baixe uma cópia agora e guarde no e-mail ou no Drive.<div class="row"><button type="button" class="btn" id="bkNow">Baixar cópia</button><button type="button" class="btn sec" id="bkLater">Depois</button></div>';bb.classList.remove("hide");
+    $("#bkNow").addEventListener("click",function(){exportJson();bb.classList.add("hide")});
+    $("#bkLater").addEventListener("click",function(){S.bkSnooze=Date.now();save();bb.classList.add("hide")});
+  }else bb.classList.add("hide");
+}
+if(navigator.storage&&navigator.storage.persist){navigator.storage.persist().catch(function(){})}
+
+/* ---------- init ---------- */
+function init(){
+  $("#ver").textContent=VERSION;
+  $("#fService").value=S.vaga.service||"";$("#fPrice").value=S.vaga.price||"";$("#mName").value=S.name||"";
+  renderChips();paintStyle();loadCalc();fillProfile();renderPlan();renderMsgs();setStep(1);
+  if(!S.warned)$("#mWarn").classList.add("on");
+  banners();
+}
+init();
+})();
+</script>
+</body>
+</html>
