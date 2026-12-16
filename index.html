@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NailFlow SOS Encaixe | Story da vaga e mensagem para manicures</title>
+<meta name="description" content="Cliente desmarcou? Monte o Story do horário vago com a sua foto e copie a mensagem para a lista de espera. Funciona no celular. R$ 27, pagamento único.">
+<meta name="theme-color" content="#491d29">
+<meta property="og:title" content="NailFlow SOS Encaixe">
+<meta property="og:description" content="Story do horário vago com a sua foto + mensagem para a lista de espera. R$ 27, pagamento único.">
+<meta property="og:image" content="img/story-bordo.jpg">
+<link rel="icon" href="app/icon-192.png" type="image/png">
+<style>
+@font-face{font-family:NFDisplay;font-weight:400;font-style:normal;font-display:swap;src:url(fonts/Display-400-normal.woff) format("woff")}
+@font-face{font-family:NFDisplay;font-weight:400;font-style:italic;font-display:swap;src:url(fonts/Display-400-italic.woff) format("woff")}
+@font-face{font-family:NFBody;font-weight:400;font-style:normal;font-display:swap;src:url(fonts/Body-400-normal.woff) format("woff")}
+@font-face{font-family:NFBody;font-weight:700;font-style:normal;font-display:swap;src:url(fonts/Body-700-normal.woff) format("woff")}
+:root{--bord:#491d29;--bord2:#6b2a3c;--creme:#faf6f1;--creme2:#f1e8df;--rose:#e9c9c4;--ouro:#b8895a;--txt:#2a1219;--mut:#6e5a63;--line:#e4d6cb;--ok:#2f7d57;
+--serif:NFDisplay,Georgia,"Times New Roman",serif;--sans:NFBody,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--creme);color:var(--txt);font-family:var(--sans);font-size:17px;line-height:1.5;padding-bottom:84px}
+.w{max-width:620px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;color:var(--bord);line-height:1.12}
+h1{font-size:36px}
+h2{font-size:30px;margin-bottom:12px}
+h3{font-size:22px}
+p{margin:.6em 0}
+.mut{color:var(--mut);font-size:15px}
+section{padding:44px 0}
+.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.top{background:var(--bord);padding:14px 0;color:var(--creme)}
+.top .w{display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:var(--serif);font-style:italic;font-size:28px}
+.top small{opacity:.8;font-size:13px}
+.hero{background:linear-gradient(180deg,#faf6f1 0%,#f4e7e0 100%);padding-top:32px}
+.kick{display:inline-block;background:var(--rose);color:var(--bord);font-weight:700;font-size:13px;padding:6px 12px;border-radius:999px;margin-bottom:14px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:60px;padding:16px 20px;border-radius:16px;background:var(--bord);color:#fff;font:inherit;font-weight:700;font-size:19px;text-decoration:none;text-align:center;box-shadow:0 8px 20px #491d2940}
+.btn:active{transform:scale(.99)}
+.micro{font-size:14px;color:var(--mut);text-align:center;margin-top:10px}
+.phone{width:min(280px,72vw);margin:26px auto 6px;border-radius:30px;border:8px solid #2a1219;overflow:hidden;box-shadow:0 20px 40px #2a121940;background:#2a1219}
+.phone img{display:block;width:100%;height:auto}
+.trio{display:flex;gap:8px;margin:22px -6px 4px}.trio figure{flex:1;margin:0;min-width:0}.trio img{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line);box-shadow:0 8px 18px #2a121930}.trio figcaption{font-size:13px;color:var(--mut);text-align:center;margin-top:6px}
+.vwrap{width:min(300px,78vw);margin:22px auto 6px;border-radius:22px;overflow:hidden;box-shadow:0 20px 40px #2a121940;background:#2a1219}.vwrap video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:#2a1219}
+.opt{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;margin:16px 0}.opt .tagp{display:inline-block;background:var(--rose);color:var(--bord);font-weight:700;font-size:13px;padding:4px 12px;border-radius:999px}.opt h3{margin:10px 0 2px}.opt .p{font-family:var(--serif);font-size:34px;color:var(--bord)}.opt ul{padding-left:20px;margin:10px 0}.opt li{margin:6px 0}
+.cap{font-size:13px;color:var(--mut);text-align:center;margin:6px 0 0}
+.shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 20px 14px;margin:0 -20px;scrollbar-width:thin}
+.shots figure{flex:0 0 66%;max-width:260px;margin:0;scroll-snap-align:center}
+.shots img{width:100%;height:auto;display:block;border-radius:20px;border:1px solid var(--line);box-shadow:0 8px 18px #2a121920}
+.shots figcaption{font-size:14px;color:var(--mut);margin-top:8px;text-align:center}
+.steps{list-style:none;padding:0;margin:18px 0 0;counter-reset:s}
+.steps li{counter-increment:s;display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.steps li:last-child{border:0}
+.steps li:before{content:counter(s);flex:0 0 44px;height:44px;border-radius:50%;background:var(--bord);color:#fff;font-family:var(--serif);font-size:24px;display:flex;align-items:center;justify-content:center}
+.steps b{display:block;font-size:18px}
+.list{list-style:none;padding:0;margin:14px 0}
+.list li{padding:12px 0 12px 34px;position:relative;border-bottom:1px solid var(--line)}
+.list li:before{content:"";position:absolute;left:4px;top:18px;width:14px;height:8px;border-left:3px solid var(--ok);border-bottom:3px solid var(--ok);transform:rotate(-45deg)}
+.list b{display:block}
+.list.no li:before{border:0;transform:none;content:"×";color:#a33;font-size:24px;left:6px;top:6px;width:auto;height:auto;font-weight:700}
+.callout{background:var(--bord);color:var(--creme);border-radius:18px;padding:20px;margin:22px 0}
+.callout p{margin:.4em 0}
+.callout small{opacity:.8}
+.price{font-family:var(--serif);font-size:56px;color:var(--bord);line-height:1}
+.box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;margin:16px 0;text-align:center}
+.seal{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;border:3px solid var(--ouro);color:var(--ouro);font-family:var(--serif);font-size:30px;margin-bottom:8px}
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{font-weight:700;padding:14px 26px 14px 0;cursor:pointer;list-style:none;position:relative;min-height:48px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";position:absolute;right:2px;top:10px;font-size:26px;color:var(--bord);font-weight:400}
+details[open] summary:after{content:"–"}
+details p{margin:0 0 14px;color:#4a3640}
+footer{background:var(--bord);color:#e9d8d4;padding:30px 0 40px;font-size:14px}
+footer a{color:#fff}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fffdfbf2;border-top:1px solid var(--line);z-index:10;transform:translateY(110%);transition:transform .25s}
+.bar.on{transform:none}
+.bar .btn{min-height:54px;font-size:18px;box-shadow:none;max-width:620px;margin:0 auto}
+.ia{font-size:12px;color:var(--mut)}
+@media (min-width:720px){h1{font-size:46px}h2{font-size:36px}.shots{overflow:visible;justify-content:center}.shots figure{flex:0 1 30%}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar{transition:none}}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="w"><span class="logo">NailFlow</span><small>para manicures e nail designers</small></div></div>
+
+<!-- 1. GANCHO -->
+<section class="hero" id="topo">
+<div class="w">
+  <span class="kick">SOS Encaixe</span>
+  <h1>Cliente desmarcou? Poste o horário vago com a foto do seu trabalho.</h1>
+  <p style="font-size:19px">O Story fica pronto no celular, com mensagem para a lista de espera. Sem Canva.</p>
+  <a class="btn" id="cta1" href="https://pay.cakto.com.br/v2fsvz5_1469456">Criar meu Story de vaga: R$ 27</a>
+  <p class="micro">Pagamento único · Pix ou cartão · garantia de 7 dias</p>
+  <div class="vwrap">
+    <video id="vsl" controls autoplay muted loop playsinline preload="auto" poster="video/vsl-poster-v2.jpg" width="1080" height="1920" aria-label="Vídeo de 24 segundos, sem narração, mostrando o app no celular">
+      <source src="video/vsl-v2.mp4" type="video/mp4">
+      Seu navegador não reproduziu o vídeo.
+    </video>
+  </div>
+  <p class="cap">24 segundos, sem som, com legendas. É o app real no celular. <span class="ia">A foto do Story é de exemplo, gerada por IA; no seu entra a foto do seu trabalho.</span></p>
+</div>
+</section>
+
+<!-- 3. COMO FUNCIONA -->
+<section>
+<div class="w">
+  <h2>Como funciona</h2>
+  <ol class="steps">
+    <li><div><b>Diga qual horário abriu</b>Escolha serviço, dia e horário. O preço é opcional.</div></li>
+    <li><div><b>Escolha a foto do seu trabalho</b>Abre direto a galeria do celular. O Story aparece pronto.</div></li>
+    <li><div><b>Compartilhe e avise a lista de espera</b>Um toque para postar no Instagram ou Status. Depois, copie a mensagem e adapte para quem pediu para ser avisada.</div></li>
+  </ol>
+  <div class="callout">
+    <b>A conta é simples</b>
+    <p>Se um atendimento seu custa perto de R$ 40, um único horário preenchido já paga o app. <small>É só aritmética, não é garantia de que você vai preencher horários.</small></p>
+  </div>
+  <a class="btn" href="https://pay.cakto.com.br/v2fsvz5_1469456">Criar meu Story de vaga: R$ 27</a>
+</div>
+</section>
+
+<!-- 3b. DEPOIS DE PAGAR -->
+<section>
+<div class="w">
+  <h2>O que acontece depois de pagar</h2>
+  <ol class="steps">
+    <li><div><b>Você recebe o acesso por e-mail e na área de membros da Cakto</b>Chega no e-mail que você usou na compra, com o link do NailFlow Essencial. Se marcou algum extra, o link dele vem junto, cada um no seu próprio link. Não achou? Olhe a caixa de spam e a aba Promoções.</div></li>
+    <li><div><b>Abra o link no celular</b>Não tem ZIP nem programa para baixar. Abre no Chrome (Android) ou no Safari (iPhone).</div></li>
+    <li><div><b>Instale na tela inicial (recomendado)</b>iPhone: botão Compartilhar do Safari e "Adicionar à Tela de Início". Android: menu do Chrome e "Instalar app". Assim abre como um app e seus dados ficam mais protegidos.</div></li>
+  </ol>
+  <p class="mut">Não chegou o e-mail em alguns minutos? Escreva para <a href="mailto:lucas.vin2008@gmail.com">lucas.vin2008@gmail.com</a> com o e-mail da compra.</p>
+</div>
+</section>
+
+<!-- 4. O QUE VEM -->
+<section class="alt">
+<div class="w">
+  <h2>O que você recebe</h2>
+  <ul class="list">
+    <li><b>SOS Encaixe</b>Gera o Story 1080x1920 do horário vago com a sua foto. 3 estilos: bordô, creme e foto limpa.</li>
+    <li><b>20 mensagens prontas</b>Vaga aberta, lista de espera, cancelamento, sinal, atraso e pós-atendimento. Você ajusta o texto e copia.</li>
+    <li><b>Plano de 30 dias</b>Uma tarefa curta por dia, com checklist, para organizar lista de espera, regras e divulgação.</li>
+    <li><b>Calculadora de preço</b>Custo do atendimento, taxas e margem, para você conferir o valor do seu serviço.</li>
+    <li><b>Funciona no celular e offline</b>Abre no Chrome ou Safari, pode ser instalado na tela inicial e funciona sem internet depois da primeira abertura.</li>
+    <li><b>Cópia de segurança dos seus dados</b>Seus dados ficam no seu celular. Um botão baixa a cópia para você guardar.</li>
+  </ul>
+  <div class="box">
+    <div class="price">R$ 27</div>
+    <p class="mut" style="margin:6px 0 14px">pagamento único, sem mensalidade</p>
+    <a class="btn" href="https://pay.cakto.com.br/v2fsvz5_1469456">Criar meu Story de vaga: R$ 27</a>
+    <p class="micro">Depois do pagamento, você recebe o link do app por e-mail.</p>
+  </div>
+</div>
+</section>
+
+<!-- EXTRAS OPCIONAIS -->
+<section class="alt" id="extras">
+<div class="w">
+  <h2>Quer mais que o encaixe?</h2>
+  <p><b>Essencial: R$ 27. Completo: R$ 47</b> (marque o Upgrade no checkout, + R$ 20). Kit Agenda Firme: + R$ 12. Tudo opcional.</p>
+  <img src="img/p-completo.jpg" loading="lazy" style="display:block;width:100%;height:auto;border-radius:18px;border:1px solid var(--line)" alt="Duas artes feitas no Completo com foto de exemplo">
+  <p class="cap">Modelos do Completo com foto de exemplo, gerada por IA. No seu, entra a sua foto.</p>
+  <div class="opt">
+    <span class="tagp">+ R$ 20</span>
+    <h3>Upgrade Completo</h3>
+    <p class="mut" style="margin:0">Total de R$ 47 com o Essencial. Mais 4 áreas no mesmo app:</p>
+    <ul>
+      <li><b>30 modelos de arte</b> em Story ou Feed: 10 tipos (horário livre, agenda da semana, serviço e preço, antes e depois, votação, dúvida do dia, como reservar, onde fico, manutenção, indicação) em 3 layouts. Você usa as suas fotos.</li>
+      <li><b>Catálogo de serviços</b>: arte com seus preços, texto para WhatsApp e soma de orçamento.</li>
+      <li><b>Caixa e reservas</b>: registre recebido, gasto, reservas e horários perdidos por mês e baixe a planilha.</li>
+      <li><b>50 comandos para IA</b>, prontos para copiar e colar em uma ferramenta de IA da sua escolha (que pode ter custo próprio).</li>
+    </ul>
+  </div>
+  <div class="opt">
+    <span class="tagp">R$ 12</span>
+    <h3>Kit Agenda Firme</h3>
+    <p class="mut" style="margin:0">Para combinar regras de cancelamento sem constrangimento:</p>
+    <ul>
+      <li><b>Política de cancelamento em 3 tons</b>: leve, firme e com sinal, com os seus números.</li>
+      <li><b>12 mensagens</b> de confirmação, sinal e remarcação.</li>
+      <li><b>3 artes</b> de política para fixar no perfil ou postar no Status.</li>
+      <li><b>12 datas de 2027</b> com ideia de vaga e texto para cada uma, com as fontes das datas.</li>
+    </ul>
+  </div>
+  <p class="mut">Nenhum extra promete clientes ou faturamento. São ferramentas para você se organizar e avisar quem já te acompanha.</p>
+</div>
+</section>
+
+<!-- 5. PARA QUEM É / O QUE NÃO É -->
+<section>
+<div class="w">
+  <h2>Para quem é</h2>
+  <ul class="list">
+    <li>Manicures, nail designers e quem atende por horário marcado.</li>
+    <li>Quem já tem clientes e seguidoras e quer um jeito rápido de avisar quando abre vaga.</li>
+    <li>Quem usa o celular para quase tudo.</li>
+  </ul>
+  <h2 style="margin-top:30px">Antes de comprar</h2>
+  <p>Não é agenda online e não envia nada sozinho: você posta e avisa. Não promete clientes nem faturamento.</p>
+</div>
+</section>
+
+<!-- 6. GARANTIA -->
+<section class="alt">
+<div class="w" style="text-align:center">
+  <div class="seal">7</div>
+  <h2>Garantia de 7 dias</h2>
+  <p>Experimente por 7 dias. Se não fizer sentido para você, peça o reembolso pela Cakto e devolvemos o valor pago.</p>
+  <p class="mut">Se tiver qualquer dificuldade para usar, escreva antes: <a href="mailto:lucas.vin2008@gmail.com">lucas.vin2008@gmail.com</a></p>
+</div>
+</section>
+
+<!-- 7. FAQ -->
+<section>
+<div class="w">
+  <h2>Perguntas frequentes</h2>
+  <details><summary>Funciona no meu celular?</summary><p>Funciona no Chrome (Android) e no Safari (iPhone), sem baixar nada. Você também pode instalar na tela inicial. Se algo não abrir no seu aparelho, escreva para nós e resolvemos ou devolvemos o valor.</p></details>
+  <details><summary>Preciso saber usar Canva ou editar imagem?</summary><p>Não. Você escolhe a foto, o app monta o Story. Dá para ajustar zoom e posição da foto.</p></details>
+  <details><summary>Como recebo o acesso?</summary><p>Depois do pagamento, você recebe o link do app. É só abrir no celular. Não tem ZIP nem programa para instalar.</p></details>
+  <details><summary>Vou perder meus dados?</summary><p>Seus dados (nome, plano e calculadora) ficam no seu celular. Se você limpar os dados do navegador ou trocar de aparelho, eles somem. Por isso o app tem um botão para baixar e restaurar uma cópia. A foto do Story não fica guardada: você escolhe a cada vez.</p></details>
+  <details><summary>Preciso pagar mensalidade?</summary><p>Não. O pagamento é único, de R$ 27.</p></details>
+  <details><summary>Serve para cílios, sobrancelha ou outros serviços?</summary><p>O serviço é um campo livre, então você pode escrever o que atende. As mensagens e o Story funcionam para qualquer horário marcado, mas foram pensados para manicures.</p></details>
+  <details><summary>Isso vai encher minha agenda?</summary><p>Não prometemos isso. O NailFlow só encurta o caminho entre abrir um horário e avisar quem já te acompanha. O resultado depende da sua base de clientes e do seu atendimento.</p></details>
+  <details><summary>Como peço reembolso?</summary><p>Em até 7 dias, pela Cakto, ou escrevendo para <a href="mailto:lucas.vin2008@gmail.com">lucas.vin2008@gmail.com</a>.</p></details>
+</div>
+</section>
+
+
+<!-- 8. CTA FINAL -->
+<section class="alt" id="comprar">
+<div class="w" style="text-align:center">
+  <h2>Abriu um horário? Já saiba o que fazer.</h2>
+  <p>Story com a sua foto, mensagem pronta e plano de 30 dias, no celular.</p>
+  <div class="price">R$ 27</div>
+  <p class="mut">pagamento único · garantia de 7 dias</p>
+  <a class="btn" id="cta2" href="https://pay.cakto.com.br/v2fsvz5_1469456">Criar meu Story de vaga: R$ 27</a>
+  <p class="micro">Pagamento processado pela Cakto, com Pix ou cartão.</p>
+</div>
+</section>
+
+<footer>
+<div class="w">
+  <div class="logo" style="font-size:24px;color:#fff">NailFlow</div>
+  <p>Dúvidas, suporte e reembolso: <a href="mailto:lucas.vin2008@gmail.com">lucas.vin2008@gmail.com</a></p>
+  <p>NailFlow não tem vínculo com Instagram, WhatsApp ou Meta. Resultados dependem do uso e da sua base de clientes; não há garantia de faturamento ou de preenchimento de horários. As imagens de exemplo são ilustrativas e foram geradas por IA.</p>
+</div>
+</footer>
+
+<div class="bar" id="bar"><a class="btn" href="https://pay.cakto.com.br/v2fsvz5_1469456">Criar meu Story de vaga: R$ 27</a></div>
+<script>
+(function(){var bar=document.getElementById('bar'),h=document.getElementById('cta1'),f=document.getElementById('cta2');
+function upd(){var a=h.getBoundingClientRect(),b=f.getBoundingClientRect(),vh=innerHeight;var show=a.bottom<0&&!(b.top<vh&&b.bottom>0);bar.classList.toggle('on',show)}
+addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd()})();
+</script>
+</body>
+</html>
